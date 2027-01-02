@@ -1,0 +1,2620 @@
+/* =========================================================================
+   FILE: stylesheet.css (TRANSKEP Modular CSS)
+   DESKRIPSI: Desain Otentik TRANSKEP (Dark Theme, Light Mode Gimmick, Glassmorphism)
+   ORIGIN: Ekstrak murni dari stylesheet.html tanpa tag <style>
+   ========================================================================= */
+
+[v-cloak] {
+  display: none !important;
+}
+
+/* =========================================================
+   TRANSKEP: Instant Anti-FOUC Session Guard (Zero-Flicker)
+   ========================================================= */
+html.app-authenticated #login-section,
+html.app-authenticated #slot-login {
+  display: none !important;
+}
+html.app-authenticated #app-container {
+  display: flex !important;
+}
+/* TRANSKEP: Non-blocking loader & Zero-Flicker Refresh (skill.md) */
+#global-loader {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#global-loader.active {
+  display: flex !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+#global-loader.loader-hidden,
+#global-loader.hidden {
+  display: none !important;
+  visibility: hidden !important;
+}
+html.app-unauthenticated #login-section,
+html.app-unauthenticated #slot-login {
+  display: flex !important;
+}
+html.app-unauthenticated #app-container {
+  display: none !important;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* =========================================================================
+   TRANSKEP DUAL-THEME SEMANTIC DESIGN TOKENS (--tk-*)
+   Single source of truth for Dark Mode (:root) & Light Mode (body.light-mode).
+   All new UI components/phases MUST use --tk-* tokens or .tk-* primitives so
+   Light Mode and Dark Mode stay automatically synchronized.
+   ========================================================================= */
+:root {
+  --tk-bg-page: #020617;
+  --tk-surface: rgba(15, 23, 42, 0.72);
+  --tk-surface-elevated: rgba(15, 23, 42, 0.96);
+  --tk-surface-subtle: rgba(15, 23, 42, 0.45);
+  --tk-surface-bar: rgba(15, 23, 42, 0.92);
+  --tk-surface-hover: rgba(30, 41, 59, 0.75);
+  --tk-border: rgba(51, 65, 85, 0.55);
+  --tk-border-strong: rgba(71, 85, 105, 0.75);
+  --tk-text-primary: #f1f5f9;
+  --tk-text-secondary: #cbd5e1;
+  --tk-text-muted: #94a3b8;
+  --tk-text-on-accent: #ffffff;
+  --tk-accent: #4f46e5;
+  --tk-accent-hover: #6366f1;
+  --tk-accent-soft: rgba(99, 102, 241, 0.16);
+  --tk-accent-text: #818cf8;
+  --tk-emerald-bg: rgba(16, 185, 129, 0.14);
+  --tk-emerald-border: rgba(16, 185, 129, 0.32);
+  --tk-emerald-text: #34d399;
+  --tk-amber-bg: rgba(245, 158, 11, 0.14);
+  --tk-amber-border: rgba(245, 158, 11, 0.32);
+  --tk-amber-text: #fbbf24;
+  --tk-rose-bg: rgba(244, 63, 94, 0.14);
+  --tk-rose-border: rgba(244, 63, 94, 0.32);
+  --tk-rose-text: #fb7185;
+  --tk-sky-bg: rgba(14, 165, 233, 0.14);
+  --tk-sky-border: rgba(14, 165, 233, 0.32);
+  --tk-sky-text: #38bdf8;
+  --tk-purple-bg: rgba(168, 85, 247, 0.14);
+  --tk-purple-border: rgba(168, 85, 247, 0.32);
+  --tk-purple-text: #c084fc;
+  --tk-shadow-card: 0 8px 24px -8px rgba(2, 6, 23, 0.55);
+  --tk-shadow-bar: 0 6px 24px -6px rgba(2, 6, 23, 0.65);
+  --tk-shadow-sheet: 0 20px 50px -12px rgba(2, 6, 23, 0.85);
+  --tk-scrollbar-thumb: rgba(100, 116, 139, 0.35);
+  --tk-scrollbar-thumb-hover: rgba(148, 163, 184, 0.55);
+}
+
+body.light-mode {
+  --tk-bg-page: #f1f5f9;
+  --tk-surface: rgba(255, 255, 255, 0.92);
+  --tk-surface-elevated: #ffffff;
+  --tk-surface-subtle: rgba(241, 245, 249, 0.92);
+  --tk-surface-bar: rgba(255, 255, 255, 0.94);
+  --tk-surface-hover: rgba(226, 232, 240, 0.72);
+  --tk-border: rgba(203, 213, 225, 0.85);
+  --tk-border-strong: rgba(148, 163, 184, 0.85);
+  --tk-text-primary: #0f172a;
+  --tk-text-secondary: #334155;
+  --tk-text-muted: #64748b;
+  --tk-text-on-accent: #ffffff;
+  --tk-accent: #4f46e5;
+  --tk-accent-hover: #4338ca;
+  --tk-accent-soft: rgba(79, 70, 229, 0.12);
+  --tk-accent-text: #4338ca;
+  --tk-emerald-bg: rgba(5, 150, 105, 0.10);
+  --tk-emerald-border: rgba(5, 150, 105, 0.30);
+  --tk-emerald-text: #047857;
+  --tk-amber-bg: rgba(217, 119, 6, 0.10);
+  --tk-amber-border: rgba(217, 119, 6, 0.30);
+  --tk-amber-text: #b45309;
+  --tk-rose-bg: rgba(225, 29, 72, 0.10);
+  --tk-rose-border: rgba(225, 29, 72, 0.30);
+  --tk-rose-text: #be123c;
+  --tk-sky-bg: rgba(2, 132, 199, 0.10);
+  --tk-sky-border: rgba(2, 132, 199, 0.30);
+  --tk-sky-text: #0369a1;
+  --tk-purple-bg: rgba(126, 34, 206, 0.10);
+  --tk-purple-border: rgba(126, 34, 206, 0.30);
+  --tk-purple-text: #7e22ce;
+  --tk-shadow-card: 0 8px 24px -10px rgba(15, 23, 42, 0.12);
+  --tk-shadow-bar: 0 6px 24px -8px rgba(15, 23, 42, 0.14);
+  --tk-shadow-sheet: 0 20px 50px -12px rgba(15, 23, 42, 0.24);
+  --tk-scrollbar-thumb: rgba(148, 163, 184, 0.55);
+  --tk-scrollbar-thumb-hover: rgba(100, 116, 139, 0.8);
+}
+
+/* Glassmorphism Design Token */
+.glass {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Tahap 234: Zero-blur pada kartu konten scrollable & orb ambien saat sudah login */
+html.app-authenticated .fixed.-z-10 {
+  display: none !important;
+}
+
+#view-container .glass {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Tahap 243: Single-layer backdrop blur seragam pada seluruh overlay pop-up (kartu dalam tetap solid zero double-blur) */
+.fixed.inset-0[class*="bg-black"]:not(#modalFullScreenPK):not(#modalFullScreenPCK):not(#global-loader),
+.fixed.inset-0[class*="bg-slate-950"]:not(#modalFullScreenPK):not(#modalFullScreenPCK):not(#global-loader) {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Tahap 248: Anti-bocor tepi atas overlay modal (imun terhadap margin-top dari parent space-y dan space-x) */
+.fixed.inset-0 {
+  margin: 0 !important;
+}
+
+.fixed.inset-0 .glass,
+[id*="modal"] .glass,
+[id*="Modal"] .glass {
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Tahap 242: Jangan gunakan contain: layout pada .menu-section karena menjebak modal position:fixed & stacking context */
+
+/* Hide Scrollbar for Chrome, Safari and Opera */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
+
+/* FIX: Memperbaiki Ikon Kalender Gelap (Native Date Picker) */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) opacity(0.7);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  filter: invert(1) opacity(1);
+  transform: scale(1.1);
+}
+
+/* =========================================================================
+   TAHAP 1 & 3: AGGRESSIVE PRINT MEDIA QUERY
+   Mematikan semua canvas, background glow, dan memaksa kertas putih bersih
+   ========================================================================= */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+  /* Bunuh semua elemen animasi background, canvas, dan efek blur orb */
+  canvas, 
+  .fixed.-z-10, 
+  div[class*="blur-"] {
+    display: none !important;
+  }
+
+  /* Pastikan kontainer utama dan semua modal disembunyikan saat mencetak */
+  .no-print,
+  #app-container,
+  #login-section,
+  [id^="modal"] {
+    display: none !important;
+  }
+
+  /* FIX: Paksa area cetak tampil penuh, TETAPI hormati JavaScript */
+  /* Form hanya akan dicetak jika tidak sedang di-hidden oleh JS */
+  .print-only:not(.hidden) {
+    display: block !important;
+    width: 100% !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  /* Sembunyikan secara absolut form cetak lain yang sedang tidak dipanggil */
+  .print-only.hidden {
+    display: none !important;
+  }
+
+  /* Hilangkan efek kaca/glassmorphism pada kertas */
+  .glass {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  /* Matikan background warna/abu-abu dari Tailwind jika ikut terbawa */
+  .bg-slate-950, .bg-slate-900, .bg-slate-800, .bg-slate-950\/40, .bg-slate-950\/50 {
+    background-color: transparent !important;
+  }
+  
+  .text-slate-200, .text-slate-300, .text-slate-400, .text-white {
+    color: #000000 !important;
+  }
+}
+
+/* =========================================================================
+   TRANSKEP: LIGHT MODE GIMMICK ZONE
+   PERHATIAN: Semua modifikasi warna, border, shadow untuk Light Mode 
+   WAJIB diletakkan di area ini agar tidak merusak tema Dark bawaan.
+   ========================================================================= */
+body {
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+/* FIX: Penahan animasi saat pertama kali dimuat (Anti-Blink) */
+body.preload-theme, body.preload-theme * {
+  transition: none !important;
+}
+
+body.light-mode {
+  color-scheme: light;
+  background-color: #f1f5f9 !important; /* slate-100 */
+  background-image:
+    radial-gradient(circle at 8% 8%, rgba(99, 102, 241, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 92% 92%, rgba(236, 72, 153, 0.16) 0%, transparent 48%);
+  color: #1e293b !important; /* slate-800 */
+}
+
+/* Kaca Default (Termasuk Login & Modal tak terduga) - Tetap Milky/Susu */
+.light-mode .glass {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01) !important;
+}
+
+/* FIX: 1. Clear Glass (Kaca Bening) KHUSUS Area Dashboard & Aplikasi */
+/* Diisolasi dengan ketat agar halaman Login tidak ikut berubah */
+.light-mode #app-container .glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    border-right-color: rgba(255, 255, 255, 0.4) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light-mode #app-container #view-container .glass {
+    background: rgba(255, 255, 255, 0.82) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* FIX: 2. Menghidupkan Warna Biasan (Orb Pastel) di Latar Belakang */
+.light-mode .fixed.-z-10.bg-indigo-600\/20 {
+    background-color: rgba(99, 102, 241, 0.4) !important; /* Indigo pastel menyala */
+    transform: scale(1.3);
+}
+
+.light-mode .fixed.-z-10.bg-emerald-600\/10 {
+    background-color: rgba(236, 72, 153, 0.3) !important; /* Hijau diubah jadi Pink pastel agar mirip referensi */
+    transform: scale(1.3) translate(-10%, -10%);
+}
+
+/* Override Background Gelap Bawaan Tailwind */
+.light-mode .bg-slate-900,
+.light-mode .bg-slate-950,
+.light-mode .bg-slate-900\/95,
+.light-mode .bg-slate-900\/90,
+.light-mode .bg-slate-900\/80,
+.light-mode .bg-slate-900\/50,
+.light-mode .bg-slate-900\/40,
+.light-mode .bg-slate-800 {
+   background-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Override Teks Gelap Bawaan Tailwind (Dikembalikan agar Sidebar aman) */
+.light-mode .text-slate-100,
+.light-mode .text-slate-200,
+.light-mode .text-slate-300,
+.light-mode .text-slate-400,
+.light-mode .text-white:not(.text-transparent) {
+   color: #334155 !important; /* slate-700 */
+}
+
+/* Target Spesifik Judul Watermark (Aman & Presisi) */
+.light-mode .jd-title-text {
+   color: #334155 !important;
+}
+
+/* FIX: Memperbaiki Teks Pudar di Light Mode */
+.light-mode [class*="text-slate-100/"],
+.light-mode [class*="text-slate-200/"],
+.light-mode [class*="text-slate-300/"] {
+    color: #475569 !important; /* Warna slate-600 agar tetap terbaca meski ada class opacity (contoh text-white/50) */
+}
+
+/* Memaksa elemen pudar di Dark Mode menjadi lebih solid di Light Mode agar bisa dibaca (kecuali animasi ping agar fade-out tetap mulus) */
+.light-mode .opacity-10:not(.animate-ping), 
+.light-mode .opacity-20:not(.animate-ping), 
+.light-mode .opacity-30:not(.animate-ping), 
+.light-mode .opacity-40:not(.animate-ping), 
+.light-mode .opacity-50:not(.animate-ping) {
+    opacity: 0.8 !important; 
+}
+
+/* FIX: Memperbaiki Ikon Kalender Gelap (Native Date Picker) di Light Mode */
+.light-mode input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0) opacity(0.6) !important;
+}
+.light-mode input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    filter: invert(0) opacity(1) !important;
+}
+
+/* Warna Teks Spesifik yang butuh tetap tebal */
+.light-mode h3.text-white, .light-mode h2.text-white, .light-mode h4.text-white {
+   color: #0f172a !important; /* slate-900 */
+}
+
+/* Override Border Gelap */
+.light-mode .border-slate-800,
+.light-mode .border-slate-700,
+.light-mode .border-slate-900,
+.light-mode .border-slate-900\/60,
+.light-mode .border-slate-800\/60 {
+   border-color: rgba(148, 163, 184, 0.3) !important; /* slate-400/30 */
+}
+
+/* Tabel Transparan & Garis Tipis (Form Login) - Dipertahankan 100% Asli */
+.light-mode #loginForm {
+   background-color: rgba(255, 255, 255, 0.02) !important; 
+   backdrop-filter: blur(3px) !important; 
+   -webkit-backdrop-filter: blur(3px) !important; 
+   border: 1px solid rgba(148, 163, 184, 0.4) !important; 
+   box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Override Tabel agar terlihat elegan di mode terang */
+.light-mode thead,
+.light-mode thead tr,
+.light-mode th {
+   background-color: rgba(255, 255, 255, 0.9) !important; 
+   color: #334155 !important; 
+   border-bottom: 2px solid rgba(226, 232, 240, 1) !important; 
+}
+
+.light-mode tbody tr {
+   border-bottom-color: rgba(203, 213, 225, 0.5) !important;
+}
+
+.light-mode tbody tr:hover {
+   background-color: rgba(241, 245, 249, 0.6) !important;
+}
+
+/* Override Input Form */
+.light-mode input,
+.light-mode select,
+.light-mode textarea {
+   background-color: rgba(255, 255, 255, 0.8) !important;
+   color: #1e293b !important;
+   border-color: rgba(203, 213, 225, 0.8) !important;
+}
+.light-mode input:focus,
+.light-mode select:focus,
+.light-mode textarea:focus {
+   background-color: #ffffff !important;
+}
+
+/* =========================================================================
+   FIX: DROPDOWN PENCARIAN & SEARCHABLE DROPDOWNS DI LIGHT MODE
+   Heavy Frosted Blur (blur: 36px), 98% Opacity, Zero Background Bleed
+   ========================================================================= */
+.light-mode #searchResultPanel,
+.light-mode #searchResultPanel.glass,
+.light-mode #app-container #searchResultPanel,
+.light-mode .dashboard-search-dropdown,
+.light-mode #app-container .dashboard-search-dropdown,
+#searchResultPanel.light-mode {
+    background: rgba(255, 255, 255, 0.98) !important;
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(203, 213, 225, 0.95) !important;
+    box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.9) inset !important;
+    opacity: 1 !important;
+    z-index: 100 !important;
+}
+
+/* Wadah pembungkus isi list di dalamnya */
+.light-mode #searchResultPanel #searchResultContent,
+.light-mode .dashboard-search-dropdown #searchResultContent {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Status pencarian kosong */
+.light-mode #searchResultPanel .search-empty-state,
+.light-mode .dashboard-search-dropdown .search-empty-state {
+    color: #64748b !important;
+}
+.light-mode #searchResultPanel .search-empty-state span,
+.light-mode .dashboard-search-dropdown .search-empty-state span {
+    color: #0f172a !important;
+}
+
+/* Baris data hasil pencarian */
+.light-mode #searchResultPanel .search-item-row,
+.light-mode .dashboard-search-dropdown .search-item-row,
+.light-mode #searchResultPanel #searchResultContent > div:not([class*="text-center"]) {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    border-bottom: 1px solid rgba(241, 245, 249, 1) !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Saat baris diarahkan kursor (hover) */
+.light-mode #searchResultPanel .search-item-row:hover,
+.light-mode .dashboard-search-dropdown .search-item-row:hover,
+.light-mode #searchResultPanel #searchResultContent > div:not([class*="text-center"]):hover {
+    background-color: #f1f5f9 !important;
+}
+
+/* Nama Pegawai */
+.light-mode #searchResultPanel .search-item-nama,
+.light-mode .dashboard-search-dropdown .search-item-nama,
+.light-mode #searchResultPanel #searchResultContent .search-item-row > div > div:first-child {
+    color: #0f172a !important;
+}
+
+.light-mode #searchResultPanel .search-item-row:hover .search-item-nama,
+.light-mode .dashboard-search-dropdown .search-item-row:hover .search-item-nama,
+.light-mode #searchResultPanel #searchResultContent .search-item-row:hover > div > div:first-child {
+    color: #4f46e5 !important;
+}
+
+/* Meta Data (NIP, Pangkat, Jabatan) */
+.light-mode #searchResultPanel .search-item-meta,
+.light-mode .dashboard-search-dropdown .search-item-meta {
+    color: #64748b !important;
+}
+
+/* Badge Pangkat di Light Mode */
+.light-mode #searchResultPanel [class*="bg-indigo-500/10"],
+.light-mode .dashboard-search-dropdown [class*="bg-indigo-500/10"] {
+    background-color: rgba(238, 242, 255, 0.95) !important;
+    color: #4338ca !important;
+    border-color: rgba(199, 210, 254, 0.9) !important;
+}
+
+/* NIP & Jabatan Hover di Light Mode */
+.light-mode #searchResultPanel span.font-mono,
+.light-mode .dashboard-search-dropdown span.font-mono {
+    color: #4f46e5 !important;
+}
+
+.light-mode #searchResultPanel [class*="hover:bg-slate-800"]:hover,
+.light-mode .dashboard-search-dropdown [class*="hover:bg-slate-800"]:hover {
+    background-color: rgba(226, 232, 240, 0.8) !important;
+    color: #1e293b !important;
+}
+
+/* =========================================================================
+   PROTEKSI GLOBAL SEMUA SEARCHABLE DROPDOWNS DI SELURUH MODUL PADA LIGHT MODE
+   (E-Office, Jobdes, Kinerja, Permohonan Bypass & Saring Pegawai, Rekapitulasi)
+   ========================================================================= */
+.light-mode #jdAtasanContainer [v-show="showDropdownAtasan"],
+.light-mode #knjPejabatContainer [v-show="showDropdownPejabat"],
+.light-mode [v-show="isBypassDropdownOpen"],
+.light-mode .tk-picker-dropdown,
+.light-mode [v-show="isDropdownOpen"] {
+    background: rgba(255, 255, 255, 0.98) !important;
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(203, 213, 225, 0.95) !important;
+    box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.25) !important;
+    opacity: 1 !important;
+}
+
+.light-mode #jdAtasanContainer [v-show="showDropdownAtasan"] > div > div,
+.light-mode #knjPejabatContainer [v-show="showDropdownPejabat"] > div > div,
+.light-mode [v-show="isBypassDropdownOpen"] > div,
+.light-mode .tk-picker-dropdown > div,
+.light-mode [v-show="isDropdownOpen"] > div,
+.light-mode [v-show="isDropdownOpen"] > div > div {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    border-bottom: 1px solid rgba(241, 245, 249, 1) !important;
+    color: #1e293b !important;
+}
+
+.light-mode #jdAtasanContainer [v-show="showDropdownAtasan"] > div > div:hover,
+.light-mode #knjPejabatContainer [v-show="showDropdownPejabat"] > div > div:hover,
+.light-mode [v-show="isBypassDropdownOpen"] > div:hover,
+.light-mode [v-show="isDropdownOpen"] > div:hover,
+.light-mode [v-show="isDropdownOpen"] > div > div:hover {
+    background-color: #f1f5f9 !important;
+    color: #4f46e5 !important;
+}
+
+.light-mode #jdAtasanContainer [v-show="showDropdownAtasan"] .text-slate-200,
+.light-mode #knjPejabatContainer [v-show="showDropdownPejabat"] .text-slate-200,
+.light-mode [v-show="isBypassDropdownOpen"] .text-slate-200,
+.light-mode [v-show="isDropdownOpen"] .text-slate-300 {
+    color: #0f172a !important;
+}
+
+.light-mode #jdAtasanContainer [v-show="showDropdownAtasan"] .text-slate-400,
+.light-mode #knjPejabatContainer [v-show="showDropdownPejabat"] .text-slate-400,
+.light-mode [v-show="isBypassDropdownOpen"] .text-slate-400,
+.light-mode [v-show="isDropdownOpen"] .text-slate-400 {
+    color: #64748b !important;
+}
+
+/* Penangkapan Brutal Hover Menu Search & List jadi biru muda */
+.light-mode [class*="hover:bg-slate-"]:hover {
+    background-color: #f0f9ff !important;
+}
+
+/* Memastikan semua teks di dalam kotak search yang di-hover ikut terbaca */
+.light-mode [class*="hover:bg-slate-"]:hover *,
+.light-mode [class*="hover:bg-slate-"]:hover p,
+.light-mode [class*="hover:bg-slate-"]:hover span {
+    color: #0369a1 !important;
+}
+
+/* Menyamarkan garis pembatas hitam pada Sidebar / Layout */
+.light-mode .border-white\/10,
+.light-mode .border-white\/5,
+.light-mode .border-white\/20,
+.light-mode .border-slate-700\/50,
+.light-mode .border-slate-800\/50 {
+   border-color: rgba(148, 163, 184, 0.3) !important; 
+}
+
+/* --- TAMBAHAN BARU: PERBAIKAN MENU PERMOHONAN & MODAL --- */
+
+/* 1. Backdrop Overlay Modal di Light Mode */
+.light-mode .fixed.inset-0.bg-black\/70,
+.light-mode .fixed.inset-0.bg-black\/80,
+.light-mode .fixed.inset-0.bg-black\/60,
+.light-mode .fixed.inset-0.bg-slate-950\/80,
+.light-mode .fixed.inset-0.bg-slate-950\/90,
+.light-mode .fixed.inset-0[class*="bg-black"]:not(#modalFullScreenPK):not(#modalFullScreenPCK),
+.light-mode .fixed.inset-0[class*="bg-slate-950"]:not(#modalFullScreenPK):not(#modalFullScreenPCK) {
+    background-color: rgba(15, 23, 42, 0.5) !important; 
+    backdrop-filter: blur(8px) !important; 
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* 2. Menargetkan semua Panel/Card Container yang menggunakan warna slate gelap (Filter Area, dll) */
+.light-mode div[class*="bg-slate-9"],
+.light-mode div[class*="bg-slate-8"] {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(203, 213, 225, 0.8) !important;
+}
+/* Pengecualian: kembalikan background absolute (dropdown) ke putih solid */
+.light-mode div.absolute[class*="bg-slate-"] {
+    background-color: #ffffff !important;
+}
+
+/* 3. Memperbaiki Latar Belakang Tabel & Area Kosong (Empty State) */
+.light-mode tbody,
+.light-mode tbody > tr > td {
+    background-color: rgba(255, 255, 255, 0.2) !important; 
+}
+.light-mode tbody tr[class*="bg-slate-"],
+.light-mode tbody tr {
+    background-color: transparent !important;
+}
+/* Memperbaiki teks statis abu-abu */
+.light-mode td.text-slate-500,
+.light-mode td .text-slate-500 {
+    color: #64748b !important; 
+}
+
+/* ===========================================================================
+   4. FIX: SOLID POPUP & MODAL DI LIGHT MODE (ANTI-TEMBUS PANDANG)
+   Mencegah elemen background bocor ke dalam modal popup agar nyaman dibaca
+   =========================================================================== */
+/* Wadah Utama Kartu Modal (Modal Dialog Box) */
+.light-mode .fixed.inset-0 .glass,
+.light-mode #app-container .fixed.inset-0 .glass,
+.light-mode #app-container #view-container .fixed.inset-0 .glass,
+.light-mode #app-container #view-container [id*="modal"] .glass,
+.light-mode #app-container #view-container [id*="Modal"] .glass,
+.light-mode #section-dashboard .fixed.inset-0 .tk-mobile-popover,
+.light-mode .fixed.inset-0 > div.glass,
+.light-mode .fixed.inset-0 > div > .glass,
+.light-mode [id*="modal"] .glass,
+.light-mode [id*="Modal"] .glass,
+.light-mode #app-container [id*="modal"] .glass,
+.light-mode #app-container [id*="Modal"] .glass,
+.light-mode #vue-global-modals .glass,
+.light-mode #app-container #vue-global-modals .glass,
+.light-mode .fixed.inset-0 [class*="bg-slate-900/95"],
+.light-mode .fixed.inset-0 [class*="bg-slate-900/90"],
+.light-mode .fixed.inset-0 > [class*="bg-slate-900"],
+.light-mode .fixed.inset-0 > div[class*="bg-slate-900"],
+.light-mode .fixed.inset-0 > div[class*="bg-slate-950"],
+.light-mode .fixed.inset-0 > div[class*="bg-[#0"],
+.light-mode #modalFormCuti > div,
+.light-mode #modalJadwalApel > div,
+.light-mode #vue-apel-app .fixed.inset-0 > div,
+.light-mode #modalAgendaRapatBox,
+.light-mode #modalDetailKGB > div,
+.light-mode #modalRapatSuccessResult > div,
+.light-mode #modalAktivitasOverlay > div {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(203, 213, 225, 0.8) !important;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+    color: #1e293b !important;
+}
+
+/* Header Modal: Latar belakang bersih & garis batas */
+.light-mode .fixed.inset-0 .border-b,
+.light-mode [id*="modal"] .border-b,
+.light-mode [id*="Modal"] .border-b,
+.light-mode #vue-global-modals .border-b {
+    background-color: #f8fafc !important; 
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+/* Judul Heading Modal */
+.light-mode .fixed.inset-0 h2,
+.light-mode .fixed.inset-0 h3,
+.light-mode .fixed.inset-0 h4,
+.light-mode [id*="modal"] h2,
+.light-mode [id*="modal"] h3,
+.light-mode [id*="modal"] h4,
+.light-mode [id*="Modal"] h2,
+.light-mode [id*="Modal"] h3,
+.light-mode [id*="Modal"] h4,
+.light-mode #vue-global-modals h2,
+.light-mode #vue-global-modals h3,
+.light-mode #vue-global-modals h4 {
+    color: #0f172a !important;
+}
+
+/* Tombol dengan text-slate-400 umum di dalam Modal (Tab, Batal, Segmented, Stepper) */
+.light-mode .fixed.inset-0 button[class*="text-slate-400"],
+.light-mode [id*="modal"] button[class*="text-slate-400"],
+.light-mode [id*="Modal"] button[class*="text-slate-400"],
+.light-mode #vue-global-modals button[class*="text-slate-400"] {
+    color: #475569 !important;
+}
+.light-mode .fixed.inset-0 button[class*="text-slate-400"]:hover,
+.light-mode [id*="modal"] button[class*="text-slate-400"]:hover,
+.light-mode [id*="Modal"] button[class*="text-slate-400"]:hover,
+.light-mode #vue-global-modals button[class*="text-slate-400"]:hover {
+    color: #0f172a !important;
+    background-color: #e2e8f0 !important;
+}
+
+/* Tombol Tutup (X) Spesifik di Header Modal */
+.light-mode .fixed.inset-0 button[title="Tutup"],
+.light-mode .fixed.inset-0 button:has(> .fa-xmark),
+.light-mode [id*="modal"] button[title="Tutup"],
+.light-mode [id*="modal"] button:has(> .fa-xmark),
+.light-mode [id*="Modal"] button[title="Tutup"],
+.light-mode [id*="Modal"] button:has(> .fa-xmark),
+.light-mode #vue-global-modals button[title="Tutup"],
+.light-mode #vue-global-modals button:has(> .fa-xmark) {
+    color: #64748b !important;
+    background-color: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+.light-mode .fixed.inset-0 button[title="Tutup"]:hover,
+.light-mode .fixed.inset-0 button:has(> .fa-xmark):hover,
+.light-mode [id*="modal"] button[title="Tutup"]:hover,
+.light-mode [id*="modal"] button:has(> .fa-xmark):hover,
+.light-mode [id*="Modal"] button[title="Tutup"]:hover,
+.light-mode [id*="Modal"] button:has(> .fa-xmark):hover,
+.light-mode #vue-global-modals button[title="Tutup"]:hover,
+.light-mode #vue-global-modals button:has(> .fa-xmark):hover {
+    color: #e11d48 !important;
+    background-color: #ffe4e6 !important;
+    border-color: #fda4af !important;
+}
+
+/* Form Input, Select, Textarea di dalam Modal */
+.light-mode .fixed.inset-0 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.light-mode .fixed.inset-0 select,
+.light-mode .fixed.inset-0 textarea,
+.light-mode [id*="modal"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.light-mode [id*="modal"] select,
+.light-mode [id*="modal"] textarea,
+.light-mode [id*="Modal"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.light-mode [id*="Modal"] select,
+.light-mode [id*="Modal"] textarea,
+.light-mode #vue-global-modals input:not([type="range"]),
+.light-mode #vue-global-modals select,
+.light-mode #vue-global-modals textarea {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+.light-mode .fixed.inset-0 input:focus,
+.light-mode .fixed.inset-0 select:focus,
+.light-mode .fixed.inset-0 textarea:focus,
+.light-mode [id*="modal"] input:focus,
+.light-mode [id*="modal"] select:focus,
+.light-mode [id*="modal"] textarea:focus,
+.light-mode [id*="Modal"] input:focus,
+.light-mode [id*="Modal"] select:focus,
+.light-mode [id*="Modal"] textarea:focus,
+.light-mode #vue-global-modals input:focus,
+.light-mode #vue-global-modals select:focus,
+.light-mode #vue-global-modals textarea:focus {
+    background-color: #ffffff !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+    outline: none !important;
+}
+.light-mode .fixed.inset-0 input::placeholder,
+.light-mode .fixed.inset-0 textarea::placeholder,
+.light-mode [id*="modal"] input::placeholder,
+.light-mode [id*="modal"] textarea::placeholder,
+.light-mode [id*="Modal"] input::placeholder,
+.light-mode [id*="Modal"] textarea::placeholder,
+.light-mode #vue-global-modals input::placeholder,
+.light-mode #vue-global-modals textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* Label & Helper Text di dalam Modal */
+.light-mode .fixed.inset-0 label,
+.light-mode [id*="modal"] label,
+.light-mode [id*="Modal"] label,
+.light-mode #vue-global-modals label {
+    color: #334155 !important;
+    font-weight: 700 !important;
+}
+
+/* Kotak Info, Stat Cards & Sub-panel di dalam Modal (Termasuk Sisa Cuti, Panel SK, SOP) */
+.light-mode .fixed.inset-0 div.bg-slate-950,
+.light-mode .fixed.inset-0 div[class*="bg-slate-950"]:not(.absolute),
+.light-mode .fixed.inset-0 div[class*="bg-slate-900"],
+.light-mode .fixed.inset-0 div[class*="bg-slate-800"],
+.light-mode [id*="modal"] div.bg-slate-950,
+.light-mode [id*="modal"] div[class*="bg-slate-950"]:not(.absolute),
+.light-mode [id*="modal"] div[class*="bg-slate-900"],
+.light-mode [id*="Modal"] div.bg-slate-950,
+.light-mode [id*="Modal"] div[class*="bg-slate-950"]:not(.absolute),
+.light-mode [id*="Modal"] div[class*="bg-slate-900"],
+.light-mode #vue-global-modals div.bg-slate-950,
+.light-mode #vue-global-modals div[class*="bg-slate-950"]:not(.absolute),
+.light-mode #vue-global-modals div[class*="bg-slate-900"] {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Teks Kontras di dalam Modal */
+.light-mode .fixed.inset-0 p.text-slate-300,
+.light-mode .fixed.inset-0 span.text-slate-300,
+.light-mode .fixed.inset-0 p.text-slate-200,
+.light-mode .fixed.inset-0 span.text-slate-200,
+.light-mode [id*="modal"] p.text-slate-300,
+.light-mode [id*="modal"] span.text-slate-300,
+.light-mode [id*="Modal"] p.text-slate-300,
+.light-mode [id*="Modal"] span.text-slate-300,
+.light-mode #vue-global-modals p.text-slate-300,
+.light-mode #vue-global-modals span.text-slate-300,
+.light-mode #vue-global-modals p.text-slate-200,
+.light-mode #vue-global-modals span.text-slate-200 {
+    color: #0f172a !important;
+}
+.light-mode .fixed.inset-0 p.text-slate-400,
+.light-mode .fixed.inset-0 span.text-slate-400,
+.light-mode .fixed.inset-0 p.text-slate-500,
+.light-mode .fixed.inset-0 span.text-slate-500,
+.light-mode [id*="modal"] p.text-slate-400,
+.light-mode [id*="modal"] span.text-slate-400,
+.light-mode [id*="modal"] p.text-slate-500,
+.light-mode [id*="modal"] span.text-slate-500,
+.light-mode [id*="Modal"] p.text-slate-400,
+.light-mode [id*="Modal"] span.text-slate-400,
+.light-mode [id*="Modal"] p.text-slate-500,
+.light-mode [id*="Modal"] span.text-slate-500,
+.light-mode #vue-global-modals p.text-slate-400,
+.light-mode #vue-global-modals span.text-slate-400,
+.light-mode #vue-global-modals p.text-slate-500,
+.light-mode #vue-global-modals span.text-slate-500 {
+    color: #64748b !important;
+}
+
+/* Banner Info & Notifikasi di dalam Modal */
+.light-mode .fixed.inset-0 div[class*="bg-emerald-500\/10"],
+.light-mode [id*="modal"] div[class*="bg-emerald-500\/10"],
+.light-mode [id*="Modal"] div[class*="bg-emerald-500\/10"],
+.light-mode #vue-global-modals div[class*="bg-emerald-500\/10"] {
+    background-color: #ecfdf5 !important;
+    border: 1px solid #a7f3d0 !important;
+}
+.light-mode .fixed.inset-0 .text-emerald-400,
+.light-mode .fixed.inset-0 [class*="text-emerald-400"],
+.light-mode [id*="modal"] .text-emerald-400,
+.light-mode [id*="modal"] [class*="text-emerald-400"],
+.light-mode [id*="Modal"] .text-emerald-400,
+.light-mode [id*="Modal"] [class*="text-emerald-400"],
+.light-mode #vue-global-modals .text-emerald-400,
+.light-mode #vue-global-modals [class*="text-emerald-400"] {
+    color: #047857 !important;
+}
+
+/* Kotak Upload & Empty Notice di dalam Modal */
+.light-mode .fixed.inset-0 div[class*="border-dashed"],
+.light-mode [id*="modal"] div[class*="border-dashed"],
+.light-mode [id*="Modal"] div[class*="border-dashed"] {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #64748b !important;
+}
+.light-mode .fixed.inset-0 div[class*="border-dashed"]:hover,
+.light-mode [id*="modal"] div[class*="border-dashed"]:hover,
+.light-mode [id*="Modal"] div[class*="border-dashed"]:hover {
+    background-color: #f1f5f9 !important;
+    border-color: #6366f1 !important;
+}
+
+/* 5. Memperbaiki Tombol Tab Inaktif & Bypass yang berwarna abu-abu gelap */
+.light-mode button[class*="bg-slate-700"]:not([id^="nav-"]),
+.light-mode button[class*="bg-slate-800"]:not([id^="nav-"]),
+.light-mode button[class*="bg-slate-900"]:not([id^="nav-"]),
+.light-mode button[class*="bg-slate-950"]:not([id^="nav-"]) {
+    background-color: #ffffff !important;
+    color: #475569 !important;
+    border: 1px solid rgba(226, 232, 240, 1) !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important;
+}
+.light-mode button[class*="bg-slate-700"]:not([id^="nav-"]):hover,
+.light-mode button[class*="bg-slate-800"]:not([id^="nav-"]):hover,
+.light-mode button[class*="bg-slate-900"]:not([id^="nav-"]):hover,
+.light-mode button[class*="bg-slate-950"]:not([id^="nav-"]):hover {
+    background-color: #f8fafc !important; 
+    color: #0f172a !important;
+}
+
+/* ===========================================================================
+   6. FIX: MENGEMBALIKAN TEKS PUTIH & SHADOW PADA TOMBOL AKSI UTAMA 
+   Ditingkatkan Specificity-nya agar kebal dari global override Light Mode
+   =========================================================================== */
+.light-mode button.bg-indigo-500, .light-mode button.bg-indigo-600,
+.light-mode button.bg-purple-500, .light-mode button.bg-purple-600,
+.light-mode button.bg-blue-500, .light-mode button.bg-blue-600,
+.light-mode button.bg-emerald-500, .light-mode button.bg-emerald-600,
+.light-mode button.bg-amber-500, .light-mode button.bg-amber-600,
+.light-mode button.bg-rose-500, .light-mode button.bg-rose-600,
+.light-mode .bg-indigo-500.text-white, .light-mode .bg-indigo-600.text-white,
+.light-mode .bg-purple-500.text-white, .light-mode .bg-purple-600.text-white {
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.15) !important;
+    border-color: transparent !important;
+}
+
+/* Memastikan ikon (tag <i>) atau elemen span di dalam tombol solid juga ikut putih */
+.light-mode button.bg-indigo-500 *, .light-mode button.bg-indigo-600 *,
+.light-mode button.bg-purple-500 *, .light-mode button.bg-purple-600 *,
+.light-mode button.bg-blue-500 *, .light-mode button.bg-blue-600 *,
+.light-mode button.bg-emerald-500 *, .light-mode button.bg-emerald-600 *,
+.light-mode button.bg-amber-500 *, .light-mode button.bg-amber-600 *,
+.light-mode button.bg-rose-500 *, .light-mode button.bg-rose-600 *,
+.light-mode .bg-indigo-500.text-white *, .light-mode .bg-indigo-600.text-white *,
+.light-mode .bg-purple-500.text-white *, .light-mode .bg-purple-600.text-white * {
+    color: #ffffff !important;
+}
+
+/* 7. OVERRIDE TOMBOL LOGIN KHUSUS LIGHT MODE (TRANSPARAN BENING) */
+.light-mode #loginForm button[type="submit"] {
+    background: rgba(99, 102, 241, 0.1) !important; 
+    color: #4f46e5 !important; 
+    border: 1px solid rgba(99, 102, 241, 0.3) !important; 
+    box-shadow: none !important; 
+}
+
+.light-mode #loginForm button[type="submit"]:hover {
+    background: rgba(99, 102, 241, 0.2) !important; 
+    color: #4338ca !important; 
+    border-color: rgba(99, 102, 241, 0.5) !important; 
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15) !important; 
+}
+
+.light-mode #loginForm button[type="submit"] i {
+    color: inherit !important;
+}
+
+.light-mode #loginForm button[onclick="openLupaPassword()"] {
+    background-color: rgba(168, 85, 247, 0.1) !important; 
+    color: #7e22ce !important; 
+    border: 1px solid rgba(168, 85, 247, 0.3) !important; 
+    box-shadow: none !important; 
+}
+
+.light-mode #loginForm button[onclick="openLupaPassword()"]:hover {
+    background-color: rgba(168, 85, 247, 0.2) !important; 
+    color: #6b21a8 !important; 
+    border-color: rgba(168, 85, 247, 0.5) !important; 
+}
+
+.light-mode #loginForm button[onclick="openLupaPassword()"] i {
+    color: inherit !important; 
+}
+
+/* ==========================================================
+   8. OVERRIDE FULLSCREEN MODAL PK & PCK KHUSUS LIGHT MODE 
+   (Mencegah tembus pandang layer bawah)
+   ========================================================== */
+.light-mode #modalFullScreenPK,
+.light-mode #modalFullScreenPCK {
+    background-color: #f1f5f9 !important; /* Warna background solid abu muda (slate-100) */
+}
+
+.light-mode #modalFullScreenPK > .glass,
+.light-mode #modalFullScreenPCK > .glass,
+.light-mode #app-container #view-container #modalFullScreenPK > .glass,
+.light-mode #app-container #view-container #modalFullScreenPCK > .glass {
+    background: #ffffff !important; /* Header dan footer putih solid */
+    background-color: #ffffff !important;
+    border-color: rgba(226, 232, 240, 1) !important; /* Border yang bersih */
+}
+
+/* ==========================================================
+   9. FIX: FULLSCREEN MODAL PK & PCK DI ATAS SIDEBAR & TOP BAR
+   (Memastikan z-index mutlak di atas seluruh navigasi sistem)
+   ========================================================== */
+#modalFullScreenPK,
+#modalFullScreenPCK {
+    z-index: 2000000 !important;
+}
+
+/* FIX: Memotong sudut bocor pada modal Sisa Cuti (Tingkat Lanjut WebKit) */
+#modalSisaCuti .glass {
+    overflow: hidden !important;
+    border-radius: 1.5rem !important; /* Setara Tailwind rounded-3xl */
+    transform: translateZ(0); 
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
+}
+
+/* Memastikan elemen header (anak pertama) ikut melengkung secara paksa */
+#modalSisaCuti .glass > div:first-child {
+    border-top-left-radius: 1.5rem !important;
+    border-top-right-radius: 1.5rem !important;
+}
+
+/* =========================================================================
+   10. TAHAP 218: PENYELARASAN WARNA & KONTRAS LIGHT MODE (WCAG AA)
+   Terisolasi ketat di .light-mode (Dark Mode 100% utuh)
+   ========================================================================= */
+
+/* A. Global Modal Footer (.border-t) */
+.light-mode .fixed.inset-0 > div > .border-t,
+.light-mode #modalAgendaRapatBox > .border-t,
+.light-mode #modalDetailKGB > div > .border-t {
+    background-color: #f8fafc !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #475569 !important;
+}
+
+/* B. Global Accessible Accent Colors di dalam Modal Light Mode (WCAG AA >= 4.5:1) */
+.light-mode .fixed.inset-0 .text-cyan-200,
+.light-mode .fixed.inset-0 .text-cyan-300,
+.light-mode .fixed.inset-0 .text-cyan-400,
+.light-mode [id*="modal"] .text-cyan-200,
+.light-mode [id*="modal"] .text-cyan-300,
+.light-mode [id*="modal"] .text-cyan-400,
+.light-mode [id*="Modal"] .text-cyan-200,
+.light-mode [id*="Modal"] .text-cyan-300,
+.light-mode [id*="Modal"] .text-cyan-400,
+.light-mode #vue-global-modals .text-cyan-200,
+.light-mode #vue-global-modals .text-cyan-300,
+.light-mode #vue-global-modals .text-cyan-400 {
+    color: #0e7490 !important;
+}
+
+.light-mode .fixed.inset-0 .text-sky-200,
+.light-mode .fixed.inset-0 .text-sky-300,
+.light-mode .fixed.inset-0 .text-sky-400,
+.light-mode [id*="modal"] .text-sky-200,
+.light-mode [id*="modal"] .text-sky-300,
+.light-mode [id*="modal"] .text-sky-400,
+.light-mode [id*="Modal"] .text-sky-200,
+.light-mode [id*="Modal"] .text-sky-300,
+.light-mode [id*="Modal"] .text-sky-400,
+.light-mode #vue-global-modals .text-sky-200,
+.light-mode #vue-global-modals .text-sky-300,
+.light-mode #vue-global-modals .text-sky-400 {
+    color: #0369a1 !important;
+}
+
+.light-mode .fixed.inset-0 .text-blue-200,
+.light-mode .fixed.inset-0 .text-blue-300,
+.light-mode .fixed.inset-0 .text-blue-400,
+.light-mode [id*="modal"] .text-blue-200,
+.light-mode [id*="modal"] .text-blue-300,
+.light-mode [id*="modal"] .text-blue-400,
+.light-mode [id*="Modal"] .text-blue-200,
+.light-mode [id*="Modal"] .text-blue-300,
+.light-mode [id*="Modal"] .text-blue-400,
+.light-mode #vue-global-modals .text-blue-200,
+.light-mode #vue-global-modals .text-blue-300,
+.light-mode #vue-global-modals .text-blue-400 {
+    color: #1d4ed8 !important;
+}
+
+.light-mode .fixed.inset-0 .text-indigo-200,
+.light-mode .fixed.inset-0 .text-indigo-300,
+.light-mode .fixed.inset-0 .text-indigo-400,
+.light-mode [id*="modal"] .text-indigo-200,
+.light-mode [id*="modal"] .text-indigo-300,
+.light-mode [id*="modal"] .text-indigo-400,
+.light-mode [id*="Modal"] .text-indigo-200,
+.light-mode [id*="Modal"] .text-indigo-300,
+.light-mode [id*="Modal"] .text-indigo-400,
+.light-mode #vue-global-modals .text-indigo-200,
+.light-mode #vue-global-modals .text-indigo-300,
+.light-mode #vue-global-modals .text-indigo-400 {
+    color: #4338ca !important;
+}
+
+.light-mode .fixed.inset-0 .text-emerald-200,
+.light-mode .fixed.inset-0 .text-emerald-300,
+.light-mode [id*="modal"] .text-emerald-200,
+.light-mode [id*="modal"] .text-emerald-300,
+.light-mode [id*="Modal"] .text-emerald-200,
+.light-mode [id*="Modal"] .text-emerald-300,
+.light-mode #vue-global-modals .text-emerald-200,
+.light-mode #vue-global-modals .text-emerald-300 {
+    color: #047857 !important;
+}
+
+.light-mode .fixed.inset-0 .text-amber-100,
+.light-mode .fixed.inset-0 .text-amber-200,
+.light-mode .fixed.inset-0 .text-amber-300,
+.light-mode .fixed.inset-0 .text-amber-400,
+.light-mode [id*="modal"] .text-amber-100,
+.light-mode [id*="modal"] .text-amber-200,
+.light-mode [id*="modal"] .text-amber-300,
+.light-mode [id*="modal"] .text-amber-400,
+.light-mode [id*="Modal"] .text-amber-100,
+.light-mode [id*="Modal"] .text-amber-200,
+.light-mode [id*="Modal"] .text-amber-300,
+.light-mode [id*="Modal"] .text-amber-400,
+.light-mode #vue-global-modals .text-amber-100,
+.light-mode #vue-global-modals .text-amber-200,
+.light-mode #vue-global-modals .text-amber-300,
+.light-mode #vue-global-modals .text-amber-400 {
+    color: #b45309 !important;
+}
+
+.light-mode .fixed.inset-0 .text-rose-200,
+.light-mode .fixed.inset-0 .text-rose-300,
+.light-mode .fixed.inset-0 .text-rose-400,
+.light-mode [id*="modal"] .text-rose-200,
+.light-mode [id*="modal"] .text-rose-300,
+.light-mode [id*="modal"] .text-rose-400,
+.light-mode [id*="Modal"] .text-rose-200,
+.light-mode [id*="Modal"] .text-rose-300,
+.light-mode [id*="Modal"] .text-rose-400,
+.light-mode #vue-global-modals .text-rose-200,
+.light-mode #vue-global-modals .text-rose-300,
+.light-mode #vue-global-modals .text-rose-400 {
+    color: #be123c !important;
+}
+
+/* Soft Tint Surfaces untuk Badge, Banner & Tombol Semi-Transparan di Light Mode */
+.light-mode .fixed.inset-0 [class*="bg-amber-500/1"],
+.light-mode .fixed.inset-0 [class*="bg-amber-500/2"],
+.light-mode [id*="modal"] [class*="bg-amber-500/1"],
+.light-mode [id*="modal"] [class*="bg-amber-500/2"],
+.light-mode [id*="Modal"] [class*="bg-amber-500/1"],
+.light-mode [id*="Modal"] [class*="bg-amber-500/2"] {
+    background-color: #fffbeb !important;
+    border-color: #fcd34d !important;
+}
+
+.light-mode .fixed.inset-0 [class*="bg-emerald-500/1"],
+.light-mode .fixed.inset-0 [class*="bg-emerald-500/2"],
+.light-mode [id*="modal"] [class*="bg-emerald-500/1"],
+.light-mode [id*="modal"] [class*="bg-emerald-500/2"],
+.light-mode [id*="Modal"] [class*="bg-emerald-500/1"],
+.light-mode [id*="Modal"] [class*="bg-emerald-500/2"] {
+    background-color: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+}
+
+.light-mode .fixed.inset-0 [class*="bg-cyan-500/1"],
+.light-mode .fixed.inset-0 [class*="bg-cyan-500/2"],
+.light-mode .fixed.inset-0 [class*="bg-cyan-600/2"],
+.light-mode [id*="modal"] [class*="bg-cyan-500/1"],
+.light-mode [id*="modal"] [class*="bg-cyan-500/2"],
+.light-mode [id*="modal"] [class*="bg-cyan-600/2"],
+.light-mode [id*="Modal"] [class*="bg-cyan-500/1"],
+.light-mode [id*="Modal"] [class*="bg-cyan-500/2"] {
+    background-color: #ecfeff !important;
+    border-color: #a5f3fc !important;
+}
+
+.light-mode .fixed.inset-0 [class*="bg-sky-500/1"],
+.light-mode .fixed.inset-0 [class*="bg-sky-500/2"],
+.light-mode [id*="modal"] [class*="bg-sky-500/1"],
+.light-mode [id*="modal"] [class*="bg-sky-500/2"],
+.light-mode [id*="Modal"] [class*="bg-sky-500/1"],
+.light-mode [id*="Modal"] [class*="bg-sky-500/2"] {
+    background-color: #f0f9ff !important;
+    border-color: #bae6fd !important;
+}
+
+.light-mode .fixed.inset-0 [class*="bg-blue-500/1"],
+.light-mode .fixed.inset-0 [class*="bg-blue-500/2"],
+.light-mode [id*="modal"] [class*="bg-blue-500/1"],
+.light-mode [id*="modal"] [class*="bg-blue-500/2"],
+.light-mode [id*="Modal"] [class*="bg-blue-500/1"],
+.light-mode [id*="Modal"] [class*="bg-blue-500/2"] {
+    background-color: #eff6ff !important;
+    border-color: #bfdbfe !important;
+}
+
+.light-mode .fixed.inset-0 [class*="bg-indigo-500/1"],
+.light-mode .fixed.inset-0 [class*="bg-indigo-500/2"],
+.light-mode [id*="modal"] [class*="bg-indigo-500/1"],
+.light-mode [id*="modal"] [class*="bg-indigo-500/2"],
+.light-mode [id*="Modal"] [class*="bg-indigo-500/1"],
+.light-mode [id*="Modal"] [class*="bg-indigo-500/2"] {
+    background-color: #eef2ff !important;
+    border-color: #c7d2fe !important;
+}
+
+.light-mode .fixed.inset-0 [class*="bg-rose-500/1"],
+.light-mode .fixed.inset-0 [class*="bg-rose-500/2"],
+.light-mode [id*="modal"] [class*="bg-rose-500/1"],
+.light-mode [id*="modal"] [class*="bg-rose-500/2"],
+.light-mode [id*="Modal"] [class*="bg-rose-500/1"],
+.light-mode [id*="Modal"] [class*="bg-rose-500/2"] {
+    background-color: #fff1f2 !important;
+    border-color: #fecdd3 !important;
+}
+
+/* C. Polishing Khusus Modal Jadwal Apel (#modalJadwalApel & #vue-apel-app) */
+.light-mode #modalJadwalApel > div,
+.light-mode #vue-apel-app .fixed.inset-0 > div {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+    color: #1e293b !important;
+}
+
+.light-mode #modalJadwalApel > div > div:first-child {
+    background-image: linear-gradient(90deg, #ffffff 0%, #ecfdf5 55%, #f8fafc 100%) !important;
+    background-color: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.light-mode #modalJadwalApel > div > div:first-child p.text-slate-400 {
+    color: #475569 !important;
+}
+
+.light-mode #modalJadwalApel .space-y-4 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.light-mode #modalJadwalApel .space-y-4 select,
+.light-mode #modalJadwalApel .space-y-4 textarea {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+.light-mode #modalJadwalApel input:disabled,
+.light-mode #modalJadwalApel select:disabled {
+    background-color: #f1f5f9 !important;
+    color: #94a3b8 !important;
+    border-color: #e2e8f0 !important;
+    opacity: 1 !important;
+}
+
+.light-mode #modalJadwalApel > div > div:first-child div[class*="bg-white/5"] {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+}
+
+.light-mode #modalJadwalApel > div > div:first-child select {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+}
+
+.light-mode #modalJadwalApel > div > div:first-child select option {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+.light-mode #modalJadwalApel > div > div:nth-child(2) {
+    background-color: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.light-mode #modalJadwalApel > div > div:nth-child(2) button.text-slate-400 {
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    color: #475569 !important;
+}
+
+.light-mode #modalJadwalApel > div > div:nth-child(2) button.text-slate-400:hover {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+.light-mode #modalJadwalApel > div > div:nth-child(2) button[class*="border-emerald-500/50"] {
+    border-bottom: 2px solid #059669 !important;
+}
+
+.light-mode #modalJadwalApel > div > div:nth-child(2) button[class*="border-sky-500/50"] {
+    border-bottom: 2px solid #0284c7 !important;
+}
+
+.light-mode #modalJadwalApel > div > div:nth-child(2) button[class*="border-amber-500/50"] {
+    border-bottom: 2px solid #d97706 !important;
+}
+
+.light-mode #modalJadwalApel > div > div:nth-child(2) button[class*="border-indigo-500/50"] {
+    border-bottom: 2px solid #4f46e5 !important;
+}
+
+.light-mode #vue-apel-app div[class*="bg-white/["] {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+}
+
+.light-mode #modalJadwalApel div[class*="bg-indigo-950"] {
+    background-color: #eef2ff !important;
+    border-color: #c7d2fe !important;
+}
+
+.light-mode #vue-apel-app button[class*="bg-white/5"] {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #334155 !important;
+}
+
+.light-mode #vue-apel-app button[class*="bg-white/5"]:hover {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+.light-mode #modalJadwalApel button.text-sky-300[class*="bg-white/5"] {
+    color: #0369a1 !important;
+    border-color: #bae6fd !important;
+}
+
+.light-mode #modalJadwalApel button.text-sky-300[class*="bg-white/5"]:hover {
+    background-color: #f0f9ff !important;
+}
+
+.light-mode #modalJadwalApel > div > div:first-child button[class*="bg-white/5"] {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #475569 !important;
+}
+
+.light-mode #modalJadwalApel > div > div:first-child button[class*="hover:bg-rose-500/20"]:hover {
+    background-color: #ffe4e6 !important;
+    border-color: #fda4af !important;
+    color: #e11d48 !important;
+}
+
+.light-mode #modalJadwalApel > div > div:first-child button[class*="hover:bg-sky-500/20"]:hover {
+    background-color: #e0f2fe !important;
+    border-color: #7dd3fc !important;
+    color: #0369a1 !important;
+}
+
+/* Tabel Jadwal Apel Bersih & Crisp */
+.light-mode #modalJadwalApel div.overflow-x-auto {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+}
+
+.light-mode #modalJadwalApel thead tr,
+.light-mode #modalJadwalApel thead th {
+    background-color: #f1f5f9 !important;
+    color: #334155 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+}
+
+.light-mode #modalJadwalApel tbody,
+.light-mode #modalJadwalApel tbody > tr > td {
+    background-color: transparent !important;
+}
+
+.light-mode #modalJadwalApel tbody > tr {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.light-mode #modalJadwalApel tbody > tr:nth-child(even) {
+    background-color: #f8fafc !important;
+}
+
+.light-mode #modalJadwalApel tbody > tr:hover {
+    background-color: #f0fdfa !important;
+}
+
+.light-mode #modalJadwalApel tbody > tr[class*="bg-emerald-500/10"] {
+    background-color: #ecfdf5 !important;
+}
+
+.light-mode #modalJadwalApel tbody td.text-slate-300 {
+    color: #0f172a !important;
+}
+
+.light-mode #modalJadwalApel input[class*="bg-amber-950"] {
+    background-color: #fffbeb !important;
+    border-color: #f59e0b !important;
+    color: #0f172a !important;
+}
+
+.light-mode #modalJadwalApel strong.text-white {
+    color: #0f172a !important;
+}
+
+.light-mode #modalJadwalApel pre {
+    background-color: #f8fafc !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+}
+
+.light-mode #vue-apel-app input[type="file"]::file-selector-button {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+.light-mode #vue-apel-app button[class*="hover:bg-indigo-500"]:hover,
+.light-mode #vue-apel-app button[class*="hover:bg-amber-500"]:hover,
+.light-mode #vue-apel-app button[class*="hover:bg-emerald-500"]:hover,
+.light-mode #vue-apel-app button[class*="hover:bg-sky-500"]:hover,
+.light-mode #vue-apel-app button[class*="hover:bg-rose-500"]:hover {
+    color: #ffffff !important;
+}
+
+.light-mode #vue-apel-app button[class*="hover:bg-indigo-500"]:hover *,
+.light-mode #vue-apel-app button[class*="hover:bg-amber-500"]:hover *,
+.light-mode #vue-apel-app button[class*="hover:bg-emerald-500"]:hover *,
+.light-mode #vue-apel-app button[class*="hover:bg-sky-500"]:hover *,
+.light-mode #vue-apel-app button[class*="hover:bg-rose-500"]:hover * {
+    color: #ffffff !important;
+}
+
+.light-mode #vue-apel-app button[class*="hover:bg-indigo-500"]:hover { background-color: #6366f1 !important; border-color: #6366f1 !important; }
+.light-mode #vue-apel-app button[class*="hover:bg-amber-500"]:hover { background-color: #f59e0b !important; border-color: #f59e0b !important; }
+.light-mode #vue-apel-app button[class*="hover:bg-emerald-500"]:hover,
+.light-mode #vue-apel-app a[class*="hover:bg-emerald-500"]:hover { background-color: #10b981 !important; border-color: #10b981 !important; color: #ffffff !important; }
+.light-mode #vue-apel-app a[class*="hover:bg-emerald-500"]:hover * { color: #ffffff !important; }
+.light-mode #vue-apel-app button[class*="hover:bg-sky-500"]:hover { background-color: #0ea5e9 !important; border-color: #0ea5e9 !important; }
+.light-mode #vue-apel-app button[class*="hover:bg-rose-500"]:hover { background-color: #f43f5e !important; border-color: #f43f5e !important; }
+
+/* D. Polishing Khusus Modal Workspace Rapat & Notula (#modalAgendaRapat & #modalRapatSuccessResult) */
+.light-mode #modalAgendaRapatBody {
+    background-color: #f1f5f9 !important;
+}
+
+.light-mode #modalAgendaRapatBody div[class*="bg-slate-950/"]:not(.absolute),
+.light-mode #modalAgendaRapatBody div[class*="from-emerald-950"] {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+}
+
+.light-mode #modalAgendaRapatBody .border-b {
+    background-color: transparent !important;
+    border-bottom-color: #e2e8f0 !important;
+}
+
+.light-mode #rapatNotebookQuickBox,
+.light-mode #rapatAudioPreviewBox,
+.light-mode #modalAgendaRapatBody div[class*="bg-slate-900/"]:not(.absolute) {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+}
+
+.light-mode #rapatFotoDropZone {
+    background-color: #ffffff !important;
+    border-color: #94a3b8 !important;
+}
+.light-mode #rapatFotoDropZone:hover {
+    border-color: #0891b2 !important;
+    background-color: #f0fdfa !important;
+}
+
+.light-mode #rapatAudioDropZone {
+    background-color: #f8fafc !important;
+    border-color: #a5b4fc !important;
+}
+.light-mode #rapatAudioDropZone:hover {
+    border-color: #4f46e5 !important;
+    background-color: #eef2ff !important;
+}
+
+.light-mode #btnRapatCopyNotebookPrompt {
+    background-color: #ecfeff !important;
+    color: #0e7490 !important;
+    border-color: #67e8f9 !important;
+}
+.light-mode #btnRapatCopyNotebookPrompt:hover {
+    background-color: #cffafe !important;
+    color: #155e75 !important;
+}
+
+.light-mode #modalAgendaRapatBody div.inline-flex[class*="bg-slate-950"] {
+    background-color: #e2e8f0 !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+}
+
+.light-mode #btnRapatAiModeMerge:not(.bg-indigo-600),
+.light-mode #btnRapatAiModeReplace:not(.bg-indigo-600) {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: #475569 !important;
+}
+
+.light-mode #modalAgendaRapatBody label.bg-slate-900 {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+}
+
+.light-mode #modalAgendaRapatBody kbd {
+    background-color: #e2e8f0 !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+.light-mode #modalRapatSuccessResult a {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+.light-mode #modalRapatSuccessResult a:hover {
+    background-color: #f1f5f9 !important;
+}
+
+.light-mode #rapatPejabatTtdDrop,
+.light-mode #rapatPemimpinDrop,
+.light-mode #rapatNotulisDrop,
+.light-mode #rapatTujuanSearchDropdown,
+.light-mode [id^="rapatSpeakerDrop_"] {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22) !important;
+}
+.light-mode #rapatTujuanSearchDropdown .sticky {
+    background-color: #f8fafc !important;
+    border-bottom-color: #e2e8f0 !important;
+}
+.light-mode #rapatPejabatTtdDrop *,
+.light-mode #rapatPemimpinDrop *,
+.light-mode #rapatNotulisDrop *,
+.light-mode [id^="rapatSpeakerDrop_"] * {
+    color: #1e293b !important;
+}
+
+/* E. Kunci Final Kontras Teks Putih Pada Tombol Solid & Gradient (Spesifisitas Tertinggi) */
+.light-mode button.bg-cyan-500, .light-mode button.bg-cyan-600,
+.light-mode button.bg-sky-500, .light-mode button.bg-sky-600,
+.light-mode button.bg-teal-500, .light-mode button.bg-teal-600,
+.light-mode button.bg-violet-500, .light-mode button.bg-violet-600,
+.light-mode button.bg-rose-600\/90,
+.light-mode button.bg-gradient-to-r:not([id^="nav-"]),
+.light-mode .fixed.inset-0 button.bg-indigo-600,
+.light-mode .fixed.inset-0 button.bg-emerald-600,
+.light-mode .fixed.inset-0 button.bg-amber-600,
+.light-mode .fixed.inset-0 button.bg-rose-600,
+.light-mode .fixed.inset-0 button.bg-cyan-600,
+.light-mode .fixed.inset-0 button.bg-sky-600,
+.light-mode .fixed.inset-0 button.bg-rose-600\/90,
+.light-mode .fixed.inset-0 button.bg-gradient-to-r {
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.16) !important;
+    border-color: transparent !important;
+}
+
+.light-mode button.bg-cyan-500 *, .light-mode button.bg-cyan-600 *,
+.light-mode button.bg-sky-500 *, .light-mode button.bg-sky-600 *,
+.light-mode button.bg-teal-500 *, .light-mode button.bg-teal-600 *,
+.light-mode button.bg-violet-500 *, .light-mode button.bg-violet-600 *,
+.light-mode button.bg-rose-600\/90 *,
+.light-mode button.bg-gradient-to-r:not([id^="nav-"]) *,
+.light-mode .fixed.inset-0 button.bg-indigo-600 *,
+.light-mode .fixed.inset-0 button.bg-emerald-600 *,
+.light-mode .fixed.inset-0 button.bg-amber-600 *,
+.light-mode .fixed.inset-0 button.bg-rose-600 *,
+.light-mode .fixed.inset-0 button.bg-cyan-600 *,
+.light-mode .fixed.inset-0 button.bg-sky-600 *,
+.light-mode .fixed.inset-0 button.bg-rose-600\/90 *,
+.light-mode .fixed.inset-0 button.bg-gradient-to-r * {
+    color: #ffffff !important;
+}
+
+/* =========================================================================
+   11. TAHAP 220: PENYEMPURNAAN MENYELURUH LIGHT MODE (FITUR TERBARU & GLOBAL)
+   Terisolasi ketat di .light-mode (Dark Mode 100% utuh)
+   ========================================================================= */
+
+/* 11A. Range Slider & Date Picker Light Scheme */
+.light-mode input[type="range"] {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.light-mode input[type="date"] {
+    color-scheme: light !important;
+}
+
+/* 11B. Palet Aksen Baru (fuchsia, violet, teal, purple) + Soft-Tint Surfaces */
+.light-mode .text-fuchsia-200,
+.light-mode .text-fuchsia-300,
+.light-mode .text-fuchsia-400 {
+    color: #a21caf !important;
+}
+.light-mode .text-violet-200,
+.light-mode .text-violet-300,
+.light-mode .text-violet-400 {
+    color: #6d28d9 !important;
+}
+.light-mode .text-teal-200,
+.light-mode .text-teal-300,
+.light-mode .text-teal-400 {
+    color: #0f766e !important;
+}
+.light-mode .text-purple-100,
+.light-mode .text-purple-200,
+.light-mode .text-purple-300,
+.light-mode .text-purple-400,
+.light-mode [class*="text-purple-200/"] {
+    color: #7e22ce !important;
+}
+
+.light-mode [class*="bg-fuchsia-500/1"],
+.light-mode [class*="bg-fuchsia-500/2"] {
+    background-color: #fdf4ff !important;
+    border-color: #f0abfc !important;
+}
+.light-mode [class*="bg-violet-500/1"],
+.light-mode [class*="bg-violet-500/2"] {
+    background-color: #f5f3ff !important;
+    border-color: #ddd6fe !important;
+}
+.light-mode [class*="bg-teal-500/1"],
+.light-mode [class*="bg-teal-500/2"],
+.light-mode [class*="bg-teal-600/2"] {
+    background-color: #f0fdfa !important;
+    border-color: #99f6e4 !important;
+}
+.light-mode [class*="bg-purple-500/1"],
+.light-mode [class*="bg-purple-500/2"] {
+    background-color: #faf5ff !important;
+    border-color: #e9d5ff !important;
+}
+
+/* 11C. Aksen Terang & Soft-Tint di Luar Modal (Toolbar Pegawai, Badge TTD, Sisa Cuti, Tab SK & SOP) */
+.light-mode #section-manajemen .text-emerald-300,
+.light-mode #section-manajemen .text-emerald-400 {
+    color: #047857 !important;
+}
+.light-mode #section-manajemen .text-sky-300,
+.light-mode #section-manajemen .text-sky-400 {
+    color: #0369a1 !important;
+}
+.light-mode #section-manajemen .text-cyan-300,
+.light-mode #section-manajemen .text-cyan-400 {
+    color: #0e7490 !important;
+}
+.light-mode #section-manajemen .text-amber-300,
+.light-mode #section-manajemen .text-amber-400 {
+    color: #b45309 !important;
+}
+.light-mode #section-manajemen .text-rose-300,
+.light-mode #section-manajemen .text-rose-400 {
+    color: #be123c !important;
+}
+.light-mode #section-manajemen .text-indigo-200,
+.light-mode #section-manajemen .text-indigo-300,
+.light-mode #section-manajemen .text-indigo-400 {
+    color: #4338ca !important;
+}
+
+.light-mode #section-manajemen [class*="bg-emerald-500/1"] {
+    background-color: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+}
+.light-mode #section-manajemen [class*="bg-sky-500/1"] {
+    background-color: #f0f9ff !important;
+    border-color: #bae6fd !important;
+}
+.light-mode #section-manajemen [class*="bg-cyan-500/1"] {
+    background-color: #ecfeff !important;
+    border-color: #a5f3fc !important;
+}
+.light-mode #section-manajemen [class*="bg-amber-500/1"] {
+    background-color: #fffbeb !important;
+    border-color: #fcd34d !important;
+}
+.light-mode #section-manajemen [class*="bg-rose-500/1"] {
+    background-color: #fff1f2 !important;
+    border-color: #fecdd3 !important;
+}
+
+.light-mode #section-sk .text-indigo-200,
+.light-mode #section-sk .text-indigo-300,
+.light-mode #section-sop .text-indigo-200,
+.light-mode #section-sop .text-indigo-300 {
+    color: #4338ca !important;
+}
+.light-mode #section-sk .text-amber-200,
+.light-mode #section-sk .text-amber-300,
+.light-mode #section-sop .text-amber-200,
+.light-mode #section-sop .text-amber-300 {
+    color: #b45309 !important;
+}
+.light-mode #section-sk .text-emerald-300,
+.light-mode #section-sop .text-emerald-300 {
+    color: #047857 !important;
+}
+.light-mode #section-sk .text-rose-300,
+.light-mode #section-sop .text-rose-300 {
+    color: #be123c !important;
+}
+
+/* 11D. Override Banner Gradient Gelap (from-*-950) & Panel/Tombol Gelap */
+.light-mode [class*="from-indigo-950"],
+.light-mode [class*="from-blue-950"] {
+    background-image: linear-gradient(90deg, #eef2ff 0%, #eff6ff 55%, #f8fafc 100%) !important;
+    background-color: #eef2ff !important;
+    border-color: #c7d2fe !important;
+}
+.light-mode [class*="from-emerald-950"] {
+    background-image: linear-gradient(90deg, #ecfdf5 0%, #f0fdfa 55%, #f8fafc 100%) !important;
+    background-color: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+}
+.light-mode [class*="bg-indigo-950"] {
+    background-color: #eef2ff !important;
+    border-color: #c7d2fe !important;
+}
+.light-mode [class*="hover:bg-indigo-950"]:hover {
+    background-color: #e0e7ff !important;
+    border-color: #818cf8 !important;
+}
+.light-mode [class*="bg-amber-950"] {
+    background-color: #fffbeb !important;
+    border-color: #fcd34d !important;
+}
+.light-mode [class*="bg-blue-950"] {
+    background-color: #eff6ff !important;
+    border-color: #bfdbfe !important;
+}
+.light-mode [class*="bg-emerald-950"] {
+    background-color: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+}
+.light-mode [class*="bg-rose-950"] {
+    background-color: #fff1f2 !important;
+    border-color: #fecdd3 !important;
+}
+
+.light-mode button[class*="bg-sky-900"] {
+    background-color: #e0f2fe !important;
+    border-color: #7dd3fc !important;
+    color: #0369a1 !important;
+}
+.light-mode button[class*="bg-sky-900"]:hover {
+    background-color: #0284c7 !important;
+    border-color: #0284c7 !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="bg-sky-900"]:hover * {
+    color: #ffffff !important;
+}
+
+.light-mode button[class*="bg-emerald-900"],
+.light-mode button[class*="bg-emerald-700"] {
+    background-color: #d1fae5 !important;
+    border-color: #6ee7b7 !important;
+    color: #047857 !important;
+}
+.light-mode button[class*="bg-emerald-900"]:hover,
+.light-mode button[class*="bg-emerald-700"]:hover {
+    background-color: #059669 !important;
+    border-color: #059669 !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="bg-emerald-900"]:hover *,
+.light-mode button[class*="bg-emerald-700"]:hover * {
+    color: #ffffff !important;
+}
+
+/* 11E. Modal Ganti Sandi (#vue-global-modals) */
+.light-mode #vue-global-modals .bg-purple-600 .from-slate-900\/90,
+.light-mode #vue-global-modals .bg-amber-600 .from-slate-900\/90 {
+    background-image: linear-gradient(to top, rgba(15, 23, 42, 0.25), transparent) !important;
+}
+.light-mode #vue-global-modals .bg-purple-600 h3,
+.light-mode #vue-global-modals .bg-amber-600 h3 {
+    color: #ffffff !important;
+}
+.light-mode #vue-global-modals .bg-purple-600 i,
+.light-mode #vue-global-modals .bg-purple-600 p {
+    color: #f3e8ff !important;
+}
+.light-mode #vue-global-modals .bg-amber-600 i,
+.light-mode #vue-global-modals .bg-amber-600 p {
+    color: #fef3c7 !important;
+}
+
+/* 11F. Segmented Control Kategori Jenis Jabatan (#vue-manajemen-pegawai) */
+.light-mode #vue-manajemen-pegawai .fixed.inset-0 div.relative.flex.h-9 button.text-white {
+    color: #ffffff !important;
+}
+.light-mode #vue-manajemen-pegawai .fixed.inset-0 div.relative.flex.h-9 button.text-slate-400 {
+    color: #475569 !important;
+    background-color: transparent !important;
+    border: none !important;
+}
+.light-mode #vue-manajemen-pegawai .fixed.inset-0 div.relative.flex.h-9 button.text-slate-400:hover {
+    color: #0f172a !important;
+    background-color: rgba(148, 163, 184, 0.15) !important;
+}
+
+/* 11F2. Tahap 242 — Cakupan Global Light Mode & Sub-Modal Apel */
+/* Global WCAG AA Accent Text (luar & dalam modal di seluruh modul) */
+.light-mode .text-cyan-200,
+.light-mode .text-cyan-300,
+.light-mode .text-cyan-400 {
+    color: #0e7490 !important;
+}
+.light-mode .text-sky-200,
+.light-mode .text-sky-300,
+.light-mode .text-sky-400 {
+    color: #0369a1 !important;
+}
+.light-mode .text-blue-200,
+.light-mode .text-blue-300,
+.light-mode .text-blue-400 {
+    color: #1d4ed8 !important;
+}
+.light-mode .text-indigo-200,
+.light-mode .text-indigo-300,
+.light-mode .text-indigo-400 {
+    color: #4338ca !important;
+}
+.light-mode .text-emerald-200,
+.light-mode .text-emerald-300,
+.light-mode .text-emerald-400 {
+    color: #047857 !important;
+}
+.light-mode .text-amber-100,
+.light-mode .text-amber-200,
+.light-mode .text-amber-300,
+.light-mode .text-amber-400 {
+    color: #b45309 !important;
+}
+.light-mode .text-rose-200,
+.light-mode .text-rose-300,
+.light-mode .text-rose-400 {
+    color: #be123c !important;
+}
+
+/* Global Soft-Tint Surfaces (diletakkan sebelum 11G/11H/11I agar tombol solid, sidebar aktif & piala 100% tetap prioritas) */
+.light-mode [class*="bg-cyan-500/1"],
+.light-mode [class*="bg-cyan-500/2"],
+.light-mode [class*="bg-cyan-600/2"] {
+    background-color: #ecfeff !important;
+    border-color: #a5f3fc !important;
+}
+.light-mode [class*="bg-sky-500/1"],
+.light-mode [class*="bg-sky-500/2"] {
+    background-color: #f0f9ff !important;
+    border-color: #bae6fd !important;
+}
+.light-mode [class*="bg-blue-500/1"],
+.light-mode [class*="bg-blue-500/2"] {
+    background-color: #eff6ff !important;
+    border-color: #bfdbfe !important;
+}
+.light-mode [class*="bg-indigo-500/1"],
+.light-mode [class*="bg-indigo-500/2"] {
+    background-color: #eef2ff !important;
+    border-color: #c7d2fe !important;
+}
+.light-mode [class*="bg-emerald-500/1"],
+.light-mode [class*="bg-emerald-500/2"] {
+    background-color: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+}
+.light-mode [class*="bg-amber-500/1"],
+.light-mode [class*="bg-amber-500/2"] {
+    background-color: #fffbeb !important;
+    border-color: #fcd34d !important;
+}
+.light-mode [class*="bg-rose-500/1"],
+.light-mode [class*="bg-rose-500/2"] {
+    background-color: #fff1f2 !important;
+    border-color: #fecdd3 !important;
+}
+
+/* Non-div dark slate chips/badges/labels & bg-slate-700* / bg-slate-600/80 */
+.light-mode .bg-slate-700,
+.light-mode [class*="bg-slate-700/"],
+.light-mode [class*="bg-slate-600/"] {
+    background-color: #e2e8f0 !important;
+    border-color: #cbd5e1 !important;
+    color: #1e293b !important;
+}
+.light-mode span[class*="bg-slate-800"],
+.light-mode span[class*="bg-slate-900"],
+.light-mode span[class*="bg-slate-950"],
+.light-mode label[class*="bg-slate-800"],
+.light-mode label[class*="bg-slate-900"],
+.light-mode label[class*="bg-slate-950"] {
+    background-color: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #334155 !important;
+}
+.light-mode #section-dashboard .fixed.inset-0 button[class*="bg-slate-700/80"] {
+    background-color: #e2e8f0 !important;
+    border-color: #64748b !important;
+    color: #0f172a !important;
+}
+
+/* Missing Dark Gradient & Accent Surfaces */
+.light-mode [class*="bg-teal-950"] {
+    background-color: #f0fdfa !important;
+    border-color: #5eead4 !important;
+}
+.light-mode [class*="bg-blue-900/"] {
+    background-color: #dbeafe !important;
+    border-color: #60a5fa !important;
+}
+.light-mode span[class*="bg-indigo-800"] {
+    background-color: #e0e7ff !important;
+    border-color: #818cf8 !important;
+    color: #3730a3 !important;
+}
+.light-mode [class*="via-emerald-950"] {
+    background-image: linear-gradient(90deg, #ffffff 0%, #ecfdf5 55%, #f8fafc 100%) !important;
+}
+.light-mode [class*="via-indigo-950"],
+.light-mode [class*="via-purple-950"],
+.light-mode [class*="to-purple-950"] {
+    background-image: linear-gradient(90deg, #eef2ff 0%, #f5f3ff 55%, #f8fafc 100%) !important;
+    background-color: #eef2ff !important;
+    border-color: #c7d2fe !important;
+}
+
+/* Sub-Modal Rotasi 6 Peran & Import Jadwal Apel (#vue-apel-app .fixed.inset-0, Tahap 240/241) */
+.light-mode #vue-apel-app .fixed.inset-0 [class*="bg-slate-900/"] {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+}
+.light-mode #vue-apel-app .fixed.inset-0 [class*="bg-slate-950/"] {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+}
+.light-mode #vue-apel-app .fixed.inset-0 button[class*="bg-white/10"],
+.light-mode #vue-apel-app .fixed.inset-0 span[class*="bg-white/10"] {
+    background-color: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #1e293b !important;
+}
+.light-mode #vue-apel-app .fixed.inset-0 [class*="divide-white/"] > :not([hidden]) ~ :not([hidden]) {
+    border-color: #e2e8f0 !important;
+}
+.light-mode #vue-apel-app .fixed.inset-0 span.bg-amber-500.text-slate-950 {
+    background-color: #f59e0b !important;
+    color: #0f172a !important;
+}
+
+/* 11G. Proteksi Teks Putih Final (Tombol fuchsia, Badge Merah, Avatar Inisial & Hover Semi-Transparan) */
+.light-mode button.bg-fuchsia-500,
+.light-mode button.bg-fuchsia-600,
+.light-mode .fixed.inset-0 button.bg-fuchsia-600,
+.light-mode #vue-apel-app .fixed.inset-0 button.bg-teal-600 {
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.16) !important;
+    border-color: transparent !important;
+}
+.light-mode button.bg-fuchsia-500 *,
+.light-mode button.bg-fuchsia-600 *,
+.light-mode .fixed.inset-0 button.bg-fuchsia-600 *,
+.light-mode #vue-apel-app .fixed.inset-0 button.bg-teal-600 *,
+.light-mode button.bg-teal-600 * {
+    color: #ffffff !important;
+}
+
+.light-mode span.bg-rose-500.text-white,
+.light-mode span.bg-rose-600.text-white,
+.light-mode div.bg-blue-600.text-white,
+.light-mode div.bg-emerald-600.text-white,
+.light-mode div.bg-amber-600.text-white,
+.light-mode div.bg-indigo-600.text-white,
+.light-mode div.bg-purple-600.text-white,
+.light-mode label.bg-indigo-600.text-white,
+.light-mode .bg-gradient-to-br.text-white,
+.light-mode span.bg-rose-500.text-white *,
+.light-mode span.bg-rose-600.text-white *,
+.light-mode div.bg-blue-600.text-white *,
+.light-mode div.bg-emerald-600.text-white *,
+.light-mode div.bg-amber-600.text-white *,
+.light-mode div.bg-indigo-600.text-white *,
+.light-mode div.bg-purple-600.text-white *,
+.light-mode label.bg-indigo-600.text-white *,
+.light-mode .bg-gradient-to-br.text-white * {
+    color: #ffffff !important;
+}
+
+/* Hover Tombol Aksi Semi-Transparan (Solid BG + Border + Teks Putih) */
+.light-mode button[class*="hover:bg-cyan-600"]:not(:disabled):hover,
+.light-mode button[class*="hover:bg-cyan-500"]:not(:disabled):hover {
+    background-color: #0891b2 !important;
+    border-color: #0891b2 !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="hover:bg-cyan-600"]:not(:disabled):hover *,
+.light-mode button[class*="hover:bg-cyan-500"]:not(:disabled):hover * {
+    color: #ffffff !important;
+}
+
+.light-mode button[class*="hover:bg-violet-600"]:not(:disabled):hover,
+.light-mode button[class*="hover:bg-violet-500"]:not(:disabled):hover {
+    background-color: #7c3aed !important;
+    border-color: #7c3aed !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="hover:bg-violet-600"]:not(:disabled):hover *,
+.light-mode button[class*="hover:bg-violet-500"]:not(:disabled):hover * {
+    color: #ffffff !important;
+}
+
+.light-mode button[class*="hover:bg-fuchsia-600"]:not(:disabled):hover,
+.light-mode button[class*="hover:bg-fuchsia-500"]:not(:disabled):hover {
+    background-color: #c026d3 !important;
+    border-color: #c026d3 !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="hover:bg-fuchsia-600"]:not(:disabled):hover *,
+.light-mode button[class*="hover:bg-fuchsia-500"]:not(:disabled):hover * {
+    color: #ffffff !important;
+}
+
+.light-mode button[class*="hover:bg-emerald-600"]:not(:disabled):hover,
+.light-mode button[class*="hover:bg-emerald-500"]:not(:disabled):hover {
+    background-color: #059669 !important;
+    border-color: #059669 !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="hover:bg-emerald-600"]:not(:disabled):hover *,
+.light-mode button[class*="hover:bg-emerald-500"]:not(:disabled):hover * {
+    color: #ffffff !important;
+}
+
+.light-mode button[class*="hover:bg-sky-600"]:not(:disabled):hover,
+.light-mode button[class*="hover:bg-sky-500"]:not(:disabled):hover {
+    background-color: #0284c7 !important;
+    border-color: #0284c7 !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="hover:bg-sky-600"]:not(:disabled):hover *,
+.light-mode button[class*="hover:bg-sky-500"]:not(:disabled):hover * {
+    color: #ffffff !important;
+}
+
+.light-mode button[class*="hover:bg-blue-600"]:not(:disabled):hover,
+.light-mode button[class*="hover:bg-blue-500"]:not(:disabled):hover {
+    background-color: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="hover:bg-blue-600"]:not(:disabled):hover *,
+.light-mode button[class*="hover:bg-blue-500"]:not(:disabled):hover * {
+    color: #ffffff !important;
+}
+
+.light-mode button[class*="hover:bg-teal-600"]:not(:disabled):hover,
+.light-mode button[class*="hover:bg-teal-500"]:not(:disabled):hover {
+    background-color: #0d9488 !important;
+    border-color: #0d9488 !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="hover:bg-teal-600"]:not(:disabled):hover *,
+.light-mode button[class*="hover:bg-teal-500"]:not(:disabled):hover * {
+    color: #ffffff !important;
+}
+
+.light-mode button[class*="hover:bg-indigo-600"]:not(:disabled):hover,
+.light-mode button[class*="hover:bg-indigo-500"]:not(:disabled):hover {
+    background-color: #4f46e5 !important;
+    border-color: #4f46e5 !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="hover:bg-indigo-600"]:not(:disabled):hover *,
+.light-mode button[class*="hover:bg-indigo-500"]:not(:disabled):hover * {
+    color: #ffffff !important;
+}
+
+.light-mode button[class*="hover:bg-amber-600"]:not(:disabled):hover,
+.light-mode button[class*="hover:bg-amber-500"]:not(:disabled):hover {
+    background-color: #d97706 !important;
+    border-color: #d97706 !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="hover:bg-amber-600"]:not(:disabled):hover *,
+.light-mode button[class*="hover:bg-amber-500"]:not(:disabled):hover * {
+    color: #ffffff !important;
+}
+
+.light-mode button[class*="hover:bg-rose-600"]:not(:disabled):hover,
+.light-mode button[class*="hover:bg-rose-500"]:not(:disabled):hover {
+    background-color: #e11d48 !important;
+    border-color: #e11d48 !important;
+    color: #ffffff !important;
+}
+.light-mode button[class*="hover:bg-rose-600"]:not(:disabled):hover *,
+.light-mode button[class*="hover:bg-rose-500"]:not(:disabled):hover * {
+    color: #ffffff !important;
+}
+
+/* Exception: hover rose semi-transparan (mis. #btnIdleImmediateLogout) tetap lembut */
+.light-mode button[class*="hover:bg-rose-500/20"]:not(:disabled):hover,
+.light-mode button[class*="hover:bg-rose-500/10"]:not(:disabled):hover {
+    background-color: #ffe4e6 !important;
+    border-color: #fda4af !important;
+    color: #e11d48 !important;
+}
+.light-mode button[class*="hover:bg-rose-500/20"]:not(:disabled):hover *,
+.light-mode button[class*="hover:bg-rose-500/10"]:not(:disabled):hover * {
+    color: #e11d48 !important;
+}
+
+/* 11H. Menu Aktif Sidebar Light Mode (#main-sidebar button[id^="nav-"]) */
+.light-mode #main-sidebar button[id^="nav-"].bg-gradient-to-r {
+    background-image: linear-gradient(90deg, rgba(6, 182, 212, 0.04) 0%, rgba(6, 182, 212, 0.16) 100%) !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    border-right: 4px solid #0891b2 !important;
+    box-shadow: -6px 0 18px rgba(8, 145, 178, 0.14) !important;
+}
+.light-mode #main-sidebar button[id^="nav-"].bg-gradient-to-r .sidebar-text {
+    color: #0e7490 !important;
+}
+.light-mode #main-sidebar button[id^="nav-"].bg-gradient-to-r i {
+    color: #0891b2 !important;
+    filter: drop-shadow(0 0 6px rgba(8, 145, 178, 0.35)) !important;
+}
+
+/* 11I. Animasi Debaran Kartu Ketidakhadiran 100% Hadir di Light Mode (Biru Muda Transparan Tipis) */
+@keyframes tkLightPulseRing {
+    0% {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+    75%, 100% {
+        transform: scale(1.65);
+        opacity: 0;
+    }
+}
+.light-mode .tk-hadir-trophy-badge {
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.18) !important;
+}
+.light-mode .tk-hadir-trophy-ring {
+    background-color: rgba(56, 189, 248, 0.14) !important;
+    border: 1.5px solid rgba(56, 189, 248, 0.42) !important;
+    box-shadow: 0 0 14px rgba(14, 165, 233, 0.15) !important;
+    opacity: 1;
+    animation: tkLightPulseRing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite !important;
+}
+
+/* =========================================================================
+   TAHAP 222: DUAL-THEME COMPONENT PRIMITIVES (.tk-*)
+   Automatically adapts between Dark Mode and Light Mode via --tk-* tokens.
+   ========================================================================= */
+.tk-surface,
+.light-mode .tk-surface {
+  background-color: var(--tk-surface) !important;
+  border: 1px solid var(--tk-border) !important;
+  color: var(--tk-text-primary);
+  box-shadow: var(--tk-shadow-card);
+}
+
+.tk-card,
+.light-mode .tk-card {
+  background-color: var(--tk-surface) !important;
+  border: 1px solid var(--tk-border) !important;
+  color: var(--tk-text-primary);
+  box-shadow: var(--tk-shadow-card);
+}
+
+/* Zero-blur flat card primitive (E-Office / Jadwal Apel performance guard) */
+.tk-card-flat,
+.light-mode .tk-card-flat {
+  background-color: var(--tk-surface) !important;
+  border: 1px solid var(--tk-border) !important;
+  color: var(--tk-text-primary);
+  box-shadow: var(--tk-shadow-card);
+}
+
+.tk-card-subtle,
+.light-mode .tk-card-subtle {
+  background-color: var(--tk-surface-subtle) !important;
+  border: 1px solid var(--tk-border) !important;
+  color: var(--tk-text-secondary);
+}
+
+.tk-tab-track,
+.light-mode .tk-tab-track {
+  background-color: var(--tk-surface-subtle) !important;
+  border: 1px solid var(--tk-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.tk-tab-pill,
+.light-mode .tk-tab-pill {
+  color: var(--tk-text-secondary) !important;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.tk-tab-pill.text-indigo-300,
+.light-mode .tk-tab-pill.text-indigo-300 {
+  color: var(--tk-accent-text) !important;
+}
+
+.tk-tab-pill:hover,
+.light-mode .tk-tab-pill:hover {
+  background-color: var(--tk-surface-hover) !important;
+  color: var(--tk-text-primary) !important;
+}
+
+.tk-tab-pill.bg-indigo-600,
+.light-mode .tk-tab-pill.bg-indigo-600 {
+  background-color: var(--tk-accent) !important;
+  color: var(--tk-text-on-accent) !important;
+  box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45) !important;
+}
+
+.tk-tab-pill.bg-indigo-600 i,
+.light-mode .tk-tab-pill.bg-indigo-600 i,
+.tk-tab-pill.bg-indigo-600 span:not(#badge-verifikasi),
+.light-mode .tk-tab-pill.bg-indigo-600 span:not(#badge-verifikasi) {
+  color: var(--tk-text-on-accent) !important;
+}
+
+.tk-btn-secondary,
+.light-mode .tk-btn-secondary {
+  background-color: var(--tk-surface) !important;
+  border: 1px solid var(--tk-border-strong) !important;
+  color: var(--tk-text-primary) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.tk-btn-secondary:hover,
+.light-mode .tk-btn-secondary:hover {
+  background-color: var(--tk-surface-hover) !important;
+}
+
+.tk-btn-emerald-soft,
+.light-mode .tk-btn-emerald-soft {
+  background-color: var(--tk-emerald-bg) !important;
+  border: 1px solid var(--tk-emerald-border) !important;
+  color: var(--tk-emerald-text) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.tk-btn-emerald-soft:hover,
+.light-mode .tk-btn-emerald-soft:hover {
+  background-color: var(--tk-emerald-border) !important;
+}
+
+.tk-btn-emerald-soft i,
+.light-mode .tk-btn-emerald-soft i {
+  color: var(--tk-emerald-text) !important;
+}
+
+.tk-mobile-sheet,
+.light-mode .tk-mobile-sheet,
+.tk-mobile-popover,
+.light-mode .tk-mobile-popover {
+  background-color: var(--tk-surface-elevated) !important;
+  border: 1px solid var(--tk-border-strong) !important;
+  color: var(--tk-text-primary) !important;
+  box-shadow: var(--tk-shadow-sheet) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+}
+
+.tk-mobile-popover button:hover,
+.light-mode .tk-mobile-popover button:hover {
+  background-color: var(--tk-surface-hover) !important;
+}
+
+.tk-text-primary,
+.light-mode .tk-text-primary {
+  color: var(--tk-text-primary) !important;
+}
+
+.tk-text-secondary,
+.light-mode .tk-text-secondary {
+  color: var(--tk-text-secondary) !important;
+}
+
+.tk-text-muted,
+.light-mode .tk-text-muted {
+  color: var(--tk-text-muted) !important;
+}
+
+.tk-divider,
+.light-mode .tk-divider {
+  border-color: var(--tk-border) !important;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tk-tab-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tk-scrollbar-thumb) transparent;
+}
+.tk-tab-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.tk-tab-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tk-tab-scroll::-webkit-scrollbar-thumb {
+  background: var(--tk-scrollbar-thumb);
+  border-radius: 9999px;
+}
+.tk-tab-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--tk-scrollbar-thumb-hover);
+}
+@media (pointer: fine) {
+  .tk-tab-scroll {
+    cursor: grab;
+  }
+  .tk-tab-scroll.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* =========================================================================
+   TAHAP 249: SINGLE-LAYER FROSTED GLASS MODALS & FLUID PROPORTIONAL TABLES
+   Dual-Theme Simetris (Dark Obsidian Glass / Light Crystal Frosted Glass)
+   Zero Double-Blur: overlay = dimmer bersih tanpa blur, kartu = 1 lapis blur.
+   ========================================================================= */
+
+/* 1. Overlay blur tunggal 8px (zero double-blur: latar luar 100% blur, kartu kaca semi-transparan di atasnya) */
+.fixed.inset-0.tk-glass-modal {
+  background: rgba(2, 6, 23, 0.50) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+.light-mode .fixed.inset-0.tk-glass-modal {
+  background: rgba(15, 23, 42, 0.26) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* 2. Kartu Modal Glass Semi-Transparan (Dark: Sleek Smoke Glass, Zero Double-Blur) */
+.fixed.inset-0.tk-glass-modal > .tk-glass-modal-card,
+.tk-glass-modal > .tk-glass-modal-card {
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.52) 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 28px 65px -15px rgba(2, 6, 23, 0.80), 0 0 0 1px rgba(255, 255, 255, 0.05) inset, 0 1px 0 0 rgba(255, 255, 255, 0.22) inset !important;
+  color: #f1f5f9;
+}
+
+/* 2B. Kartu Modal Glass Semi-Transparan (Light: Airy Crystal Glass, Zero Double-Blur) */
+.light-mode .fixed.inset-0.tk-glass-modal > .tk-glass-modal-card,
+.light-mode .tk-glass-modal > .tk-glass-modal-card,
+.light-mode #modalFormCuti > div.tk-glass-modal-card,
+.light-mode #modalCancelCuti > div.tk-glass-modal-card,
+.light-mode #modalFormIP > div.tk-glass-modal-card,
+.light-mode #modalFormIK > div.tk-glass-modal-card,
+.light-mode #modalFormWFH > div.tk-glass-modal-card,
+.light-mode #modalFormLaporanWFH > div.tk-glass-modal-card,
+.light-mode #modalSuratTugas > div.tk-glass-modal-card,
+.light-mode #modalSetPlh > div.tk-glass-modal-card,
+.light-mode #modalSettingST > div.tk-glass-modal-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(248, 250, 252, 0.68) 100%) !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 28px 60px -15px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(148, 163, 184, 0.24), 0 1px 0 0 rgba(255, 255, 255, 0.96) inset !important;
+  color: #0f172a !important;
+}
+
+/* 3. Divider, Header & Footer Kaca Halus (Transparan di Light Mode — Anti-Bar Abu Solid) */
+.light-mode .fixed.inset-0 .tk-glass-modal-card .border-b,
+.light-mode .tk-glass-modal-card .border-b {
+  background-color: transparent !important;
+  border-bottom-color: rgba(148, 163, 184, 0.26) !important;
+}
+.light-mode .fixed.inset-0 .tk-glass-modal-card .border-t,
+.light-mode .tk-glass-modal-card .border-t {
+  background-color: transparent !important;
+  border-top-color: rgba(148, 163, 184, 0.26) !important;
+}
+
+.tk-glass-modal-card .tk-glass-modal-header {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+}
+.light-mode .fixed.inset-0 .tk-glass-modal-card .tk-glass-modal-header,
+.light-mode .tk-glass-modal-card .tk-glass-modal-header {
+  background: rgba(255, 255, 255, 0.36) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+
+.tk-glass-modal-card .tk-glass-modal-footer {
+  background: rgba(2, 6, 23, 0.22) !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.16) !important;
+}
+.light-mode .fixed.inset-0 > div.tk-glass-modal-card .tk-glass-modal-footer,
+.light-mode .tk-glass-modal-card .tk-glass-modal-footer {
+  background: rgba(255, 255, 255, 0.40) !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+
+/* 4. Micro-Section Kaca Lembut (dipakai selektif pada modal multi-bagian seperti Surat Tugas) */
+.tk-glass-modal-card .tk-glass-section {
+  background: rgba(15, 23, 42, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+.light-mode .fixed.inset-0 .tk-glass-modal-card .tk-glass-section,
+.light-mode .tk-glass-modal-card .tk-glass-section {
+  background: rgba(255, 255, 255, 0.48) !important;
+  border: 1px solid rgba(203, 213, 225, 0.65) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+}
+
+/* 5. Kartu Mini Sisa Cuti Live (Baris 1 Form Cuti) */
+.tk-glass-quota-pill {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.14) 0%, rgba(16, 185, 129, 0.08) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.light-mode .fixed.inset-0 .tk-glass-modal-card .tk-glass-quota-pill,
+.light-mode .tk-glass-quota-pill {
+  background: linear-gradient(135deg, rgba(238, 242, 255, 0.68) 0%, rgba(236, 253, 245, 0.62) 100%) !important;
+  border: 1px solid rgba(165, 180, 252, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
+}
+
+/* 6. Input, Select & Textarea Frosted di Dalam Modal Glass */
+.tk-glass-modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.tk-glass-modal-card select,
+.tk-glass-modal-card textarea {
+  background-color: rgba(15, 23, 42, 0.36) !important;
+  border-color: rgba(255, 255, 255, 0.13) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.tk-glass-modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):focus,
+.tk-glass-modal-card select:focus,
+.tk-glass-modal-card textarea:focus {
+  background-color: rgba(15, 23, 42, 0.56) !important;
+  border-color: rgba(129, 140, 248, 0.72) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22) !important;
+  outline: none !important;
+}
+.light-mode .fixed.inset-0 .tk-glass-modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.light-mode .fixed.inset-0 .tk-glass-modal-card select,
+.light-mode .fixed.inset-0 .tk-glass-modal-card textarea {
+  background-color: rgba(255, 255, 255, 0.62) !important;
+  border-color: rgba(148, 163, 184, 0.38) !important;
+  color: #0f172a !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+.light-mode .fixed.inset-0 .tk-glass-modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):focus,
+.light-mode .fixed.inset-0 .tk-glass-modal-card select:focus,
+.light-mode .fixed.inset-0 .tk-glass-modal-card textarea:focus {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16) !important;
+}
+
+/* 7. Tombol Tutup Pill */
+.tk-glass-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.75rem;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.20);
+  color: #cbd5e1;
+  transition: all 0.2s ease;
+}
+.tk-glass-close-btn:hover {
+  background: rgba(244, 63, 94, 0.18);
+  border-color: rgba(251, 113, 133, 0.42);
+  color: #fda4af;
+}
+.light-mode .tk-glass-close-btn {
+  background: rgba(241, 245, 249, 0.88) !important;
+  border: 1px solid rgba(203, 213, 225, 0.85) !important;
+  color: #475569 !important;
+}
+.light-mode .tk-glass-close-btn:hover {
+  background: #ffe4e6 !important;
+  border-color: #fda4af !important;
+  color: #e11d48 !important;
+}
+
+/* 8. Dropdown Picker di dalam Modal Glass tetap Tajam & High-Contrast */
+.tk-glass-modal-card .tk-picker-dropdown {
+  background: rgba(15, 23, 42, 0.97) !important;
+  border: 1px solid rgba(148, 163, 184, 0.30) !important;
+  box-shadow: 0 22px 48px -12px rgba(2, 6, 23, 0.88) !important;
+}
+.light-mode .tk-glass-modal-card .tk-picker-dropdown {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(203, 213, 225, 0.95) !important;
+  box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.22) !important;
+}
+
+/* 9. Panel Glass Zero-Blur (Untuk Wadah Verifikasi & Filter Rekapitulasi) */
+.tk-glass-panel {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.54) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 14px 36px -14px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+.light-mode .tk-glass-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.76) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(148, 163, 184, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+/* 10. Tabel Proporsional Fluid Berbasis Container Query (Zero-Blur Scrollable Glass Surface) */
+.tk-fluid-table-wrap {
+  container-type: inline-size;
+  container-name: tk-table;
+  background: linear-gradient(165deg, rgba(15, 23, 42, 0.68) 0%, rgba(2, 6, 23, 0.56) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 14px 36px -16px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+.light-mode .tk-fluid-table-wrap {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.90) 0%, rgba(248, 250, 252, 0.82) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(148, 163, 184, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+}
+
+.tk-fluid-table {
+  width: 100%;
+  min-width: 660px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: clamp(11px, 0.45cqi + 7.2px, 13px);
+}
+.tk-fluid-table th,
+.tk-fluid-table td {
+  padding: clamp(8px, 0.65cqi + 3px, 14px) clamp(6px, 0.85cqi + 1px, 16px);
+  overflow-wrap: anywhere;
+  word-break: normal;
+  vertical-align: middle;
+}
+.tk-fluid-table thead tr,
+.tk-fluid-table thead th {
+  background: rgba(15, 23, 42, 0.94) !important;
+  color: #94a3b8;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.20);
+  font-size: clamp(10px, 0.35cqi + 6.8px, 11.5px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.light-mode .tk-fluid-table thead tr,
+.light-mode .tk-fluid-table thead th {
+  background: rgba(248, 250, 252, 0.96) !important;
+  color: #334155 !important;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.90) !important;
+}
+.tk-fluid-table tbody tr {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+  transition: background-color 0.16s ease;
+}
+.tk-fluid-table tbody tr:hover {
+  background-color: rgba(99, 102, 241, 0.08);
+}
+.light-mode .tk-fluid-table tbody,
+.light-mode .tk-fluid-table tbody > tr > td {
+  background-color: transparent !important;
+}
+.light-mode .tk-fluid-table tbody > tr {
+  border-bottom: 1px solid rgba(203, 213, 225, 0.50) !important;
+}
+.light-mode .tk-fluid-table tbody > tr:hover {
+  background-color: rgba(99, 102, 241, 0.06) !important;
+}
+.tk-fluid-table tbody tr:last-child,
+.light-mode .tk-fluid-table tbody > tr:last-child,
+.tk-fluid-table tbody tr:has(> td[colspan]),
+.light-mode .tk-fluid-table tbody > tr:has(> td[colspan]) {
+  border-bottom: none !important;
+}
+.tk-fluid-table tbody tr:has(> td[colspan]):hover,
+.light-mode .tk-fluid-table tbody > tr:has(> td[colspan]):hover {
+  background-color: transparent !important;
+}
+
+@container tk-table (max-width: 860px) {
+  .tk-fluid-table th,
+  .tk-fluid-table td {
+    padding: 8px 6px;
+  }
+  .tk-fluid-table td button {
+    font-size: 10px;
+  }
+  .tk-fluid-table td .flex {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+}
+
+@media print {
+  .tk-glass-panel,
+  .tk-fluid-table-wrap {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    container-type: normal !important;
+  }
+  .tk-fluid-table {
+    min-width: 0 !important;
+    table-layout: auto !important;
+    font-size: 11px !important;
+  }
+}

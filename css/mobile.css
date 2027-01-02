@@ -1,0 +1,487 @@
+/* =========================================================
+   MOBILE CSS: DUAL-THEME SHELL, Z-INDEX SIDEBAR & OVERLAY
+   ========================================================= */
+
+@media (max-width: 1023px) {
+    
+    /* 1. Sembunyikan Header Desktop Besar di Mobile */
+    #global-profile-header {
+        display: none !important; 
+    }
+
+    /* 2. Top Bar (Kompak 56px) dan Floating Pill Dock (Dual-Theme via --tk-* tokens) */
+    html.app-authenticated #mobile-top-bar {
+        display: flex !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 3.5rem !important; /* 56px */
+        z-index: 900 !important; /* Nilai di bawah overlay sidebar */
+        background: var(--tk-surface-bar) !important;
+        border-bottom: 1px solid var(--tk-border) !important;
+        box-shadow: var(--tk-shadow-bar) !important;
+        backdrop-filter: blur(20px) saturate(160%) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+    }
+
+    #mobile-user-name {
+        color: var(--tk-text-primary) !important;
+    }
+
+    #mobile-user-role {
+        color: var(--tk-accent-text) !important;
+    }
+
+    body.light-mode #btn-audit-log-mobile {
+        background-color: var(--tk-sky-bg) !important;
+        border-color: var(--tk-sky-border) !important;
+        color: var(--tk-sky-text) !important;
+    }
+    body.light-mode #btn-audit-log-mobile i {
+        color: var(--tk-sky-text) !important;
+    }
+
+    body.light-mode #btn-theme-mobile {
+        background-color: var(--tk-accent-soft) !important;
+        border-color: rgba(79, 70, 229, 0.28) !important;
+        color: var(--tk-accent-text) !important;
+    }
+    body.light-mode #btn-theme-mobile i {
+        color: var(--tk-accent-text) !important;
+    }
+
+    body.light-mode #mobile-top-bar button[onclick="openChangePasswordModal()"] {
+        background-color: var(--tk-purple-bg) !important;
+        border-color: var(--tk-purple-border) !important;
+        color: var(--tk-purple-text) !important;
+    }
+    body.light-mode #mobile-top-bar button[onclick="openChangePasswordModal()"] i {
+        color: var(--tk-purple-text) !important;
+    }
+
+    body.light-mode #mobile-top-bar button[onclick="handleLogout()"] {
+        background-color: var(--tk-rose-bg) !important;
+        border-color: var(--tk-rose-border) !important;
+        color: var(--tk-rose-text) !important;
+    }
+    body.light-mode #mobile-top-bar button[onclick="handleLogout()"] i {
+        color: var(--tk-rose-text) !important;
+    }
+
+    html.app-unauthenticated #mobile-top-bar {
+        display: none !important;
+    }
+
+    /* Docked Glass Bar + Sliding Top Glow & Spring Lift (Tahap 231, Dual-Theme) */
+    html.app-authenticated #mobile-bottom-nav {
+        display: flex !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        height: 58px !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        z-index: 99999 !important;
+        transform: translateZ(0) !important;
+        background: var(--tk-surface-bar) !important;
+        border: none !important;
+        border-top: 1px solid var(--tk-border-strong) !important;
+        box-shadow: 0 -8px 26px -10px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+        backdrop-filter: blur(22px) saturate(170%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
+    }
+
+    body.light-mode #mobile-bottom-nav {
+        border-top-color: rgba(148, 163, 184, 0.45) !important;
+        box-shadow: 0 -6px 22px -10px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    }
+
+    #mobile-bottom-nav .mob-nav-indicator {
+        display: none !important;
+    }
+
+    /* Sliding Top Glow Bar + Soft Downward Spotlight */
+    #mobile-bottom-nav #mob-nav-slider {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 25% !important;
+        height: 100% !important;
+        pointer-events: none !important;
+        z-index: 0 !important;
+        transition: transform 0.34s cubic-bezier(0.34, 1.4, 0.64, 1) !important;
+        will-change: transform;
+    }
+    #mobile-bottom-nav #mob-nav-slider::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 38px;
+        height: 3px;
+        border-radius: 0 0 9999px 9999px;
+        background: linear-gradient(90deg, #6366f1 0%, #a855f7 55%, #38bdf8 100%);
+        box-shadow: 0 2px 12px rgba(99, 102, 241, 0.85), 0 0 8px rgba(168, 85, 247, 0.55);
+    }
+    #mobile-bottom-nav #mob-nav-slider::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 68px;
+        height: 36px;
+        background: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.24) 0%, rgba(139, 92, 246, 0.08) 48%, transparent 78%);
+    }
+    body.light-mode #mobile-bottom-nav #mob-nav-slider::before {
+        background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 65%, #0284c7 100%);
+        box-shadow: 0 2px 10px rgba(79, 70, 229, 0.45);
+    }
+    body.light-mode #mobile-bottom-nav #mob-nav-slider::after {
+        background: radial-gradient(ellipse at top, rgba(79, 70, 229, 0.14) 0%, rgba(124, 58, 237, 0.04) 50%, transparent 78%);
+    }
+
+    @keyframes mobNavSpringLift {
+        0% {
+            transform: translateY(0) scale(0.88);
+        }
+        55% {
+            transform: translateY(-3.5px) scale(1.12);
+        }
+        100% {
+            transform: translateY(-2px) scale(1.04);
+        }
+    }
+
+    #mobile-bottom-nav .mobile-nav-btn,
+    #mobile-bottom-nav #mob-nav-lainnya {
+        position: relative;
+        z-index: 1;
+        color: var(--tk-text-muted) !important;
+        transition: color 0.22s ease;
+    }
+    #mobile-bottom-nav .mob-nav-icon-wrap {
+        width: 36px;
+        height: 26px;
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2px;
+        background: transparent;
+        transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #mobile-bottom-nav .mobile-nav-btn:active .mob-nav-icon-wrap,
+    #mobile-bottom-nav #mob-nav-lainnya:active .mob-nav-icon-wrap {
+        transform: scale(0.9);
+    }
+    #mobile-bottom-nav .mobile-nav-btn .mob-nav-label,
+    #mobile-bottom-nav #mob-nav-lainnya .mob-nav-label,
+    #mobile-bottom-nav .mobile-nav-btn i,
+    #mobile-bottom-nav #mob-nav-lainnya i {
+        color: inherit !important;
+    }
+    #mobile-bottom-nav .mobile-nav-btn.is-active,
+    #mobile-bottom-nav .mobile-nav-btn.text-indigo-400,
+    #mobile-bottom-nav #mob-nav-lainnya.is-active {
+        color: #818cf8 !important;
+    }
+    body.light-mode #mobile-bottom-nav .mobile-nav-btn.is-active,
+    body.light-mode #mobile-bottom-nav .mobile-nav-btn.text-indigo-400,
+    body.light-mode #mobile-bottom-nav #mob-nav-lainnya.is-active {
+        color: #4f46e5 !important;
+    }
+    #mobile-bottom-nav .mobile-nav-btn.is-active .mob-nav-icon-wrap,
+    #mobile-bottom-nav .mobile-nav-btn.text-indigo-400 .mob-nav-icon-wrap,
+    #mobile-bottom-nav #mob-nav-lainnya.is-active .mob-nav-icon-wrap {
+        background: rgba(99, 102, 241, 0.14) !important;
+        animation: mobNavSpringLift 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    body.light-mode #mobile-bottom-nav .mobile-nav-btn.is-active .mob-nav-icon-wrap,
+    body.light-mode #mobile-bottom-nav .mobile-nav-btn.text-indigo-400 .mob-nav-icon-wrap,
+    body.light-mode #mobile-bottom-nav #mob-nav-lainnya.is-active .mob-nav-icon-wrap {
+        background: rgba(79, 70, 229, 0.10) !important;
+    }
+    #mobile-bottom-nav .mobile-nav-btn.is-active .mob-nav-label,
+    #mobile-bottom-nav .mobile-nav-btn.text-indigo-400 .mob-nav-label,
+    #mobile-bottom-nav #mob-nav-lainnya.is-active .mob-nav-label {
+        font-weight: 800 !important;
+    }
+    body.light-mode #badge-permohonan-mob,
+    body.light-mode #badge-pkp-mob {
+        border-color: #ffffff !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #mobile-bottom-nav #mob-nav-slider {
+            transition: none !important;
+        }
+        #mobile-bottom-nav .mobile-nav-btn.is-active .mob-nav-icon-wrap,
+        #mobile-bottom-nav #mob-nav-lainnya.is-active .mob-nav-icon-wrap {
+            animation: none !important;
+            transform: translateY(-1px) !important;
+        }
+    }
+
+    html.app-unauthenticated #mobile-bottom-nav {
+        display: none !important;
+    }
+
+    /* 3. ANGKAT SIDEBAR & OVERLAY KE LAPISAN PALING ATAS */
+    #sidebar-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 999998 !important;
+    }
+
+    #main-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        z-index: 999999 !important;
+    }
+
+    #sidebar-header-box {
+        padding-top: 1rem !important;
+        height: auto !important;
+        min-height: 5.5rem !important;
+    }
+
+    html, body {
+        height: 100% !important;
+        overflow: hidden !important;
+    }
+
+    /* 4. Ruang Isi Konten Dashboard (Kompak & Aman dari Docked Bottom Bar) */
+    #view-container {
+        padding-top: 4.1rem !important;
+        padding-bottom: 4.75rem !important;
+        padding-left: 0.625rem !important;
+        padding-right: 0.625rem !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 5. Tombol Desktop Nonaktif di Mobile */
+    #btn-toggle-desktop {
+        display: none !important;
+    }
+
+    /* 6. Rapikan Badge Tanggal Dashboard */
+    #dateTodayBadge {
+        display: inline-block !important;
+        margin-top: 0.25rem !important;
+        font-size: 9px !important;
+    }
+
+    /* 7. SEMUA POP-UP / MODAL HARUS DI ATAS TOP & BOTTOM BAR */
+    div[id^="modal"], 
+    div[id*="Modal"], 
+    .fixed.inset-0 {
+        z-index: 2000000 !important;
+    }
+
+    div[id^="modal"] > div,
+    div[id*="Modal"] > div {
+        max-height: 92vh !important;
+        max-height: 92dvh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+}
+
+/* =========================================================
+   TAHAP 227: LOGIN MOBILE PRECISION & COMPACT DENSITY (< 768px)
+   100% terisolasi khusus layar HP — Desktop (>= 768px) utuh.
+   ========================================================= */
+@media (max-width: 767px) {
+    /* 1. Brand Login Tetap Kiri-Kanan, Proporsional Fluida terhadap Kartu Login (Tahap 230) */
+    #login-section .login-brand-header {
+        gap: clamp(0.625rem, 2.8vw, 1rem) !important;
+        margin-bottom: 1.375rem !important;
+    }
+    #login-section .login-brand-logo {
+        width: clamp(3.75rem, 17.5vw, 6.25rem) !important;
+        height: auto !important;
+    }
+    #login-section .login-brand-title {
+        font-size: clamp(1.875rem, 8.8vw, 2.875rem) !important;
+        line-height: 1.05 !important;
+        letter-spacing: 0.06em !important;
+    }
+    #login-section .login-brand-subtitle {
+        font-size: clamp(0.75rem, 3.1vw, 0.9375rem) !important;
+        line-height: 1.25 !important;
+        margin-top: 0.25rem !important;
+    }
+
+    /* 2. Kartu Form & Input Presisi Kompak */
+    #loginForm {
+        padding: 1.125rem 1rem !important;
+        border-radius: 1.375rem !important;
+    }
+    #loginForm .login-fields-stack > * + * {
+        margin-top: 0.95rem !important;
+    }
+    #loginForm input[type="text"],
+    #loginForm input[type="password"] {
+        padding-top: 0.6875rem !important;
+        padding-bottom: 0.6875rem !important;
+        padding-left: 2.625rem !important;
+        font-size: 0.8125rem !important;
+        border-radius: 0.75rem !important;
+    }
+    #loginForm .login-input-icon {
+        left: 0.875rem !important;
+        font-size: 0.875rem !important;
+    }
+    #loginForm .login-meta-row {
+        margin-top: 0.75rem !important;
+    }
+    #loginForm .login-submit-wrap {
+        padding-top: 0.35rem !important;
+    }
+
+    /* 3. Custom Checkbox #rememberMe (Adaptif Dark & Light Mode) */
+    #rememberMe {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 1rem;
+        height: 1rem;
+        border-radius: 0.3125rem;
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        display: inline-grid;
+        place-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+    }
+    #rememberMe::after {
+        content: "";
+        width: 0.5rem;
+        height: 0.5rem;
+        transform: scale(0);
+        transition: transform 0.15s ease;
+        background-color: #ffffff;
+        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    #rememberMe:checked {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        border-color: #818cf8;
+        box-shadow: 0 0 10px rgba(99, 102, 241, 0.45);
+    }
+    #rememberMe:checked::after {
+        transform: scale(1);
+    }
+    body.light-mode #rememberMe {
+        background: #ffffff;
+        border-color: rgba(100, 116, 139, 0.45);
+    }
+    body.light-mode #rememberMe:checked {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        border-color: #4f46e5;
+    }
+
+    /* 4. Hierarki Tombol Login Khusus Mobile (CTA Tegas + Tautan Sekunder Halus) */
+    #loginForm .login-forgot-btn,
+    body.light-mode #loginForm button[onclick="openLupaPassword()"].login-forgot-btn {
+        background: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+        padding: 0.25rem 0.35rem !important;
+        font-weight: 600 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+    #loginForm #btnLoginSubmit.login-submit-btn,
+    body.light-mode #loginForm button[type="submit"].login-submit-btn {
+        padding: 0.8rem 1rem !important;
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(129, 140, 248, 0.45) !important;
+        box-shadow: 0 8px 22px -6px rgba(99, 102, 241, 0.65) !important;
+        border-radius: 0.875rem !important;
+    }
+    #loginForm #btnLoginSubmit.login-submit-btn i,
+    body.light-mode #loginForm #btnLoginSubmit.login-submit-btn i {
+        color: #ffffff !important;
+    }
+
+    /* 5. Pondasi Mobile Compact Density (Gelombang 1-3) */
+    .tk-mob-compact {
+        padding: 0.75rem !important;
+        border-radius: 1rem !important;
+    }
+    .tk-mob-kpi-card {
+        background: var(--tk-surface);
+        border: 1px solid var(--tk-border);
+        box-shadow: var(--tk-shadow-card);
+        min-width: 0;
+        transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .tk-mob-kpi-card:active {
+        transform: scale(0.97);
+    }
+    .tk-tab-track {
+        padding: 0.25rem !important;
+        border-radius: 0.875rem !important;
+    }
+    .tk-tab-pill {
+        border-radius: 0.625rem !important;
+    }
+
+    div[id^="modal"] > div,
+    div[id*="Modal"] > div {
+        padding: 1rem !important;
+        border-radius: 1.25rem !important;
+    }
+    div[id^="modal"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+    div[id^="modal"] select,
+    div[id^="modal"] textarea,
+    div[id*="Modal"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+    div[id*="Modal"] select,
+    div[id*="Modal"] textarea {
+        font-size: 14px;
+    }
+}
+
+/* Penanganan Safe Area iPhone/Android Berponi (Docked Glass Bottom Bar) */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    #mobile-bottom-nav {
+        bottom: 0 !important;
+        padding-bottom: env(safe-area-inset-bottom) !important;
+        height: calc(58px + env(safe-area-inset-bottom)) !important;
+    }
+    #view-container {
+        padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important;
+    }
+}
+
+/* Sentuhan Halus Mobile & Table Scroll */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 1024px) {
+    #mobile-top-bar,
+    #mobile-bottom-nav {
+        display: none !important;
+    }
+}
+

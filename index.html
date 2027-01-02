@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>TRANSKEP</title>
+  <script>document.title = 'TRANSKEP';</script>
+
+  <!-- Production Console Guard (Tahap 238): Console Bersih Total di Produksi, Aktif di Localhost -->
+  <script>
+    (function () {
+      try {
+        var host = (window.location && window.location.hostname) ? String(window.location.hostname).toLowerCase() : '';
+        var proto = (window.location && window.location.protocol) ? String(window.location.protocol).toLowerCase() : '';
+        var search = (window.location && window.location.search) ? String(window.location.search) : '';
+        var isLocal = (host === '' || host === 'localhost' || host === '127.0.0.1' || host === '::1' || proto === 'file:');
+        var isDebug = isLocal;
+        window.__TRANSKEP_DEBUG__ = isDebug;
+        if (!isDebug && typeof window.console === 'object' && window.console !== null) {
+          var noop = function () {};
+          var methods = ['log', 'info', 'debug', 'warn', 'error', 'table', 'dir', 'trace', 'group', 'groupCollapsed', 'groupEnd', 'time', 'timeEnd', 'count'];
+          for (var i = 0; i < methods.length; i++) {
+            try {
+              window.console[methods[i]] = noop;
+            } catch (e) { }
+          }
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- Security Hardening: Content Security Policy & Anti-MIME Sniffing (Enterprise Grade) -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.gstatic.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://recaptcha.net/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com https://*.google.com https://*.googleapis.com https://firestore.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://content-firebaseappcheck.googleapis.com https://recaptcha.net https://*.recaptcha.net https://cdn.jsdelivr.net https://www.gstatic.com https://cdnjs.cloudflare.com https://unpkg.com; frame-src 'self' blob: data: https://drive.google.com https://docs.google.com https://*.google.com https://www.google.com/recaptcha/ https://recaptcha.net/; object-src 'none'; form-action 'self'; base-uri 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- PWA & Mobile Web App Meta Tags -->
+  <meta name="description"
+    content="TRANSKEP - Sistem Informasi Manajemen & Transparansi Kepegawaian Pengadilan Agama Indramayu">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="TRANSKEP">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TRANSKEP">
+
+  <!-- Favicon & PWA Icons -->
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Vue.js 3 Global CDN (Pinned + SRI) -->
+  <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"
+    integrity="sha384-W/1Fp/LgAYO/oTn9Gs+PbeWuMuq1eQCnUMPCeg8POmMYchhzxctjEqtbiCIxDOON"
+    crossorigin="anonymous"></script>
+
+  <!-- Chart.js CDN (Pinned + SRI) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"
+    integrity="sha384-Emf5ZVIUiarAdhkgtqK+5/Z5qIvM6QoVrS+qAVtfyZVuD5lIHrac0me485+Antp0"
+    crossorigin="anonymous"></script>
+
+  <!-- SheetJS 0.20.3 (Excel Importer/Exporter — Self-Hosted Patched) -->
+  <script defer src="vendor/xlsx.full.min.js?v=3.9.127"></script>
+  <!-- Mammoth.js (.docx Word Parser) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"
+    integrity="sha384-nFoSjZIoH3CCp8W639jJyQkuPHinJ2NHe7on1xvlUA7SuGfJAfvMldrsoAVm6ECz"
+    crossorigin="anonymous"></script>
+
+  <!-- Firebase SDK v10 (App, App Check, Auth Custom Token, Firestore Compat + SRI) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"
+    integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1"
+    crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check-compat.js"
+    integrity="sha384-Tsd7RAB2e2isM7pHHNFd4hZbrHBtszy6x4HCQqkLDM7PTHvRAjrMZKBOP2ntQDqc"
+    crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"
+    integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj"
+    crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"
+    integrity="sha384-Ke0FJhH7LyRqDxZ0wt+/OXV38yfQVu7g9VPEEGjYmB4RVOY/ta04uecRhsMwT7V3"
+    crossorigin="anonymous"></script>
+
+  <!-- PDF-Lib, Node-Forge & PDF.js (On-Demand Lazy Loader — Tahap 234) -->
+  <script>
+    (function () {
+      var VENDOR_REGISTRY = {
+        'pdf-lib': { src: 'vendor/pdf-lib.min.js', ready: function () { return typeof window.PDFLib !== 'undefined'; } },
+        'forge':   { src: 'vendor/forge.min.js',   ready: function () { return typeof window.forge !== 'undefined'; } },
+        'pdfjs':   { src: 'vendor/pdf.min.js',     ready: function () { return typeof window.pdfjsLib !== 'undefined'; } }
+      };
+      var inflight = {};
+      function loadOne(key) {
+        var normKey = (key === 'pdflib') ? 'pdf-lib' : key;
+        var spec = VENDOR_REGISTRY[normKey];
+        if (!spec) return Promise.resolve();
+        if (spec.ready()) return Promise.resolve();
+        if (inflight[normKey]) return inflight[normKey];
+        inflight[normKey] = new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          var ver = window.APP_BUILD_VER || '3.9.127';
+          s.src = spec.src + '?v=' + ver;
+          s.async = true;
+          s.onload = function () { resolve(); };
+          s.onerror = function () {
+            delete inflight[normKey];
+            reject(new Error('Gagal memuat pustaka lokal: ' + spec.src));
+          };
+          document.head.appendChild(s);
+        });
+        return inflight[normKey];
+      }
+      window.ensureVendorLibs = function (keys) {
+        var list = Array.isArray(keys) ? keys : [keys];
+        return Promise.all(list.map(loadOne));
+      };
+    })();
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome 6 (Pinned + SRI) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g"
+    crossorigin="anonymous">
+
+  <!-- Pre-Compiled Tailwind CSS v3 (Static Zero-Runtime — Tahap 235) -->
+  <link rel="stylesheet" href="css/tailwind.min.css?v=3.9.127">
+
+  <!-- Modular Stylesheets (100% Identik dengan TRANSKEP Asli) -->
+  <link rel="stylesheet" href="css/stylesheet.css?v=3.9.127">
+  <link rel="stylesheet" href="css/mobile.css?v=3.9.127">
+  <link rel="stylesheet" href="css/animations.css?v=3.9.127">
+  <link rel="stylesheet" href="css/custom.css?v=3.9.127">
+  <link rel="stylesheet" href="css/sk_builder.css?v=3.9.127">
+
+  <!-- TRANSKEP: Instant Anti-FOUC Session Guard & Pre-Load Form Submit Protection -->
+  <script>
+    (function () {
+      try {
+        if (window.location && window.location.search && /[?&](username|password|nip)=/i.test(window.location.search) && window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', window.location.pathname + (window.location.hash || ''));
+        }
+        if (typeof window.handleLogin !== 'function') {
+          window.handleLogin = function (ev) {
+            if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+            window._pendingLoginSubmit = true;
+            var btn = document.getElementById('btnLoginSubmit');
+            if (btn && !btn.disabled) {
+              btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i><span>Menyiapkan Sistem...</span>';
+            }
+            return false;
+          };
+        }
+        if (typeof window.submitLupaPassword !== 'function') {
+          window.submitLupaPassword = function (ev) {
+            if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+            window._pendingLupaSubmit = true;
+            return false;
+          };
+        }
+        var nip = localStorage.getItem('transkep_active_nip');
+        var token = localStorage.getItem('transkep_session_token');
+        if (nip && token) {
+          document.documentElement.classList.add('app-authenticated');
+        } else {
+          document.documentElement.classList.add('app-unauthenticated');
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- TRANSKEP: Pelindung Anti-FOUC & Anti-Bocor Modal Vue -->
+  <style>
+    [v-cloak] {
+      display: none !important;
+    }
+
+    /* Anti-FOUC Auth Guard: 0ms Eliminasi Kedip Layar Login Saat Refresh */
+    html.app-authenticated #login-section,
+    html.app-authenticated #slot-login {
+      display: none !important;
+    }
+
+    html.app-authenticated #app-container {
+      display: flex !important;
+    }
+
+    html.app-unauthenticated #login-section,
+    html.app-unauthenticated #slot-login {
+      display: flex !important;
+    }
+
+    html.app-unauthenticated #app-container {
+      display: none !important;
+    }
+
+    /* TRANSKEP: Universal Instant App Shell Skeleton Control (0ms Anti-Blank Layar Saat Refresh) */
+    #app-skeleton,
+    #dashboard-skeleton {
+      display: none;
+    }
+
+    html.app-authenticated #app-skeleton,
+    html.app-authenticated #dashboard-skeleton {
+      display: block;
+    }
+
+    html.app-authenticated .menu-section:not([v-cloak]):not(.hidden) ~ #app-skeleton,
+    html.app-authenticated .menu-section:not([v-cloak]):not(.hidden) ~ #dashboard-skeleton {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-200 min-h-screen overflow-hidden flex selection:bg-indigo-500/30">
+
+  <!-- TRANSKEP: Auto-Bust PWA Cache & Stale Service Worker Guard -->
+  <script>
+    window.APP_BUILD_VER = '3.9.127';
+    (async function () {
+      const CURRENT_APP_BUILD = 'transkep-v' + window.APP_BUILD_VER;
+      if (localStorage.getItem('transkep_active_build') !== CURRENT_APP_BUILD) {
+        localStorage.setItem('transkep_active_build', CURRENT_APP_BUILD);
+        try {
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => {
+              if (k !== CURRENT_APP_BUILD) return caches.delete(k);
+            }));
+          }
+        } catch (e) { }
+      }
+    })();
+  </script>
+
+  <!-- FIX: Script Eksekusi Instan Anti-Kedip (Anti-FOUC) -->
+  <script>
+    document.body.classList.add('preload-theme');
+    if (localStorage.getItem('transkep_theme') === 'light') {
+      document.body.classList.add('light-mode');
+    }
+    setTimeout(function () {
+      document.body.classList.remove('preload-theme');
+    }, 300);
+  </script>
+
+  <!-- Glowing Background Orbs -->
+  <div
+    class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none -z-10">
+  </div>
+  <div
+    class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-emerald-600/10 rounded-full blur-[120px] pointer-events-none -z-10">
+  </div>
+
+  <!-- KANVAS BACKGROUND ANIMASI PARTIKEL JARINGAN (INSTANT RENDER 0ms) -->
+  <canvas id="loginParticleCanvas" style="z-index: -10 !important;"
+    class="fixed inset-0 w-full h-full pointer-events-none opacity-40"></canvas>
+  <script src="dist/particles.min.js?v=3.9.127"></script>
+
+  <!-- ========================================================= -->
+  <!-- 1. SLOT LOGIN SECTION & RESET PASSWORD                   -->
+  <!-- ========================================================= -->
+
+  <!-- ========================================================= -->
+  <!-- UNIVERSAL FULLSCREEN PROCESSING OVERLAY (ALA SIKEP)      -->
+  <!-- ========================================================= -->
+  <div id="global-loader"
+    class="fixed inset-0 z-[999999] bg-slate-950/85 backdrop-blur-xl flex flex-col items-center justify-center transition-all duration-400 ease-out hidden opacity-0 pointer-events-none select-none">
+    <div class="flex flex-col items-center justify-center text-center px-4 max-w-md">
+      <!-- Logo 3D Animasi Melayang & Pulse Glow -->
+      <div class="relative mb-6">
+        <div
+          class="absolute -inset-4 bg-gradient-to-r from-indigo-500/30 to-emerald-500/20 rounded-full blur-2xl pointer-events-none">
+        </div>
+        <img src="img/logo.png"
+          onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1xbfVM1yO_o0sn5XV6fIsqFK2GIC6k95J=w400'"
+          alt="TRANSKEP" class="w-24 md:w-28 h-auto object-contain relative z-10 sikep-logo-animated">
+      </div>
+
+      <!-- Teks Resmi Ala SIKEP -->
+      <h3 id="loader-title"
+        class="text-white font-extrabold text-lg md:text-xl tracking-[0.25em] uppercase drop-shadow-[0_2px_12px_rgba(255,255,255,0.4)] animate-pulse">
+        SEDANG MEMPROSES...
+      </h3>
+
+      <!-- Subteks Dinamis -->
+      <p id="loader-subtitle"
+        class="text-slate-400 text-xs md:text-sm font-medium tracking-wider mt-2.5 max-w-xs leading-relaxed">
+        Menyelaraskan data sistem kepegawaian...
+      </p>
+
+      <!-- Garis Progress Indeterminate Modern -->
+      <div class="w-48 h-1 bg-slate-800/80 rounded-full mt-6 overflow-hidden relative shadow-inner">
+        <div
+          class="w-full h-full bg-gradient-to-r from-transparent via-cyan-400 to-indigo-500 rounded-full animate-shimmer-bar">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="slot-login"></div>
+
+  <!-- ========================================================= -->
+  <!-- 2. MAIN APP SHELL                                         -->
+  <!-- ========================================================= -->
+  <div id="app-container" class="w-full h-screen flex hidden">
+
+    <!-- SLOT SIDEBAR & OVERLAY -->
+    <div id="slot-sidebar"></div>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="flex-1 h-full relative overflow-hidden bg-slate-950 flex flex-col">
+
+      <!-- View Container -->
+      <div id="view-container"
+        class="flex-1 overflow-y-auto p-4 md:p-8 relative w-full transition-all duration-300 custom-scrollbar">
+        <div id="slot-dashboard"></div>
+
+        <!-- ==================================================== -->
+        <!-- TRANSKEP: UNIVERSAL ADAPTIVE APP SHELL SKELETON (0ms) -->
+        <!-- ==================================================== -->
+        <div id="app-skeleton" class="space-y-6">
+          <!-- Adaptive Page Header Skeleton -->
+          <div class="glass border border-slate-900 rounded-3xl p-6 relative flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-lg">
+            <div class="shrink-0 flex items-center gap-3">
+              <div id="skel-icon-box" class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-xl shrink-0">
+                <i id="skel-page-icon" class="fa-solid fa-house-chimney"></i>
+              </div>
+              <div>
+                <h2 id="skel-page-title" class="text-2xl font-bold text-white tracking-wide">
+                  Dashboard
+                </h2>
+                <p id="skel-page-subtitle" class="text-slate-400 text-sm mt-0.5">
+                  Selamat datang, <span id="skel-user-name" class="text-slate-200 font-bold">Memuat data...</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Header Action/Search Bar Skeleton -->
+            <div class="w-full md:max-w-md relative flex items-center gap-3 shrink-0">
+              <div class="w-full h-11 bg-slate-950/50 border border-slate-800/60 rounded-xl flex items-center px-4 gap-3 text-slate-600 text-sm animate-pulse">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span id="skel-search-placeholder">Memuat data sistem...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Content Skeleton Body: Mode Dashboard -->
+          <div id="skel-body-dashboard" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="glass border border-slate-800 rounded-3xl p-6 relative flex flex-col h-[380px] lg:col-span-5 animate-pulse justify-between">
+              <div class="flex justify-between items-center pb-2 border-b border-slate-800/80">
+                <div class="h-4 w-32 bg-slate-800 rounded"></div>
+                <div class="h-4 w-16 bg-slate-800/60 rounded"></div>
+              </div>
+              <div class="flex flex-col items-center justify-center my-auto space-y-3">
+                <div class="w-14 h-14 bg-slate-800/50 rounded-full border border-slate-700/50"></div>
+                <div class="h-3 w-40 bg-slate-800 rounded"></div>
+                <div class="h-2.5 w-24 bg-slate-800/60 rounded"></div>
+              </div>
+              <div class="h-2 w-full bg-slate-800/40 rounded"></div>
+            </div>
+            <div class="glass border border-slate-800 rounded-3xl p-6 relative flex flex-col h-[380px] lg:col-span-7 space-y-3 animate-pulse">
+              <div class="flex justify-between items-center pb-2 border-b border-slate-800/80 mb-2">
+                <div class="h-4 w-40 bg-slate-800 rounded"></div>
+                <div class="h-4 w-20 bg-slate-800/60 rounded"></div>
+              </div>
+              <div class="p-3.5 rounded-2xl border border-slate-800/60 bg-slate-900/40 flex items-center justify-between">
+                <div class="h-3.5 w-48 bg-slate-800 rounded"></div>
+                <div class="h-6 w-16 bg-slate-800/80 rounded-full"></div>
+              </div>
+              <div class="p-3.5 rounded-2xl border border-slate-800/60 bg-slate-900/40 flex items-center justify-between">
+                <div class="h-3.5 w-56 bg-slate-800 rounded"></div>
+                <div class="h-6 w-16 bg-slate-800/80 rounded-full"></div>
+              </div>
+              <div class="p-3.5 rounded-2xl border border-slate-800/60 bg-slate-900/40 flex items-center justify-between">
+                <div class="h-3.5 w-40 bg-slate-800 rounded"></div>
+                <div class="h-6 w-16 bg-slate-800/80 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Content Skeleton Body: Mode Universal Menu (Permohonan, PKP, SK, SOP, dll.) -->
+          <div id="skel-body-generic" class="glass border border-slate-800 rounded-3xl p-6 relative space-y-4 animate-pulse hidden">
+            <!-- Filter / Action Toolbar Placeholder -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+              <div class="flex items-center gap-3">
+                <div class="h-9 w-28 bg-slate-800 rounded-xl"></div>
+                <div class="h-9 w-32 bg-slate-800/70 rounded-xl"></div>
+              </div>
+              <div class="h-9 w-36 bg-indigo-500/20 rounded-xl border border-indigo-500/30"></div>
+            </div>
+            <!-- Table Row Shimmers -->
+            <div class="space-y-3 pt-2">
+              <div class="h-12 w-full bg-slate-900/50 rounded-xl border border-slate-800/60 flex items-center px-4 justify-between">
+                <div class="h-3.5 w-1/4 bg-slate-800 rounded"></div>
+                <div class="h-3.5 w-1/4 bg-slate-800/60 rounded"></div>
+                <div class="h-3.5 w-1/6 bg-slate-800/40 rounded"></div>
+                <div class="h-6 w-16 bg-slate-800 rounded-full"></div>
+              </div>
+              <div class="h-12 w-full bg-slate-900/50 rounded-xl border border-slate-800/60 flex items-center px-4 justify-between">
+                <div class="h-3.5 w-1/3 bg-slate-800 rounded"></div>
+                <div class="h-3.5 w-1/5 bg-slate-800/60 rounded"></div>
+                <div class="h-3.5 w-1/6 bg-slate-800/40 rounded"></div>
+                <div class="h-6 w-16 bg-slate-800 rounded-full"></div>
+              </div>
+              <div class="h-12 w-full bg-slate-900/50 rounded-xl border border-slate-800/60 flex items-center px-4 justify-between">
+                <div class="h-3.5 w-1/4 bg-slate-800 rounded"></div>
+                <div class="h-3.5 w-1/3 bg-slate-800/60 rounded"></div>
+                <div class="h-3.5 w-1/5 bg-slate-800/40 rounded"></div>
+                <div class="h-6 w-16 bg-slate-800 rounded-full"></div>
+              </div>
+              <div class="h-12 w-full bg-slate-900/50 rounded-xl border border-slate-800/60 flex items-center px-4 justify-between">
+                <div class="h-3.5 w-1/3 bg-slate-800 rounded"></div>
+                <div class="h-3.5 w-1/4 bg-slate-800/60 rounded"></div>
+                <div class="h-3.5 w-1/6 bg-slate-800/40 rounded"></div>
+                <div class="h-6 w-16 bg-slate-800 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Script Instan 0ms Adaptasi Skeleton Berdasarkan Menu Aktif -->
+        <script>
+          (function () {
+            try {
+              var lastMenu = localStorage.getItem('transkep_last_menu') || 'dashboard';
+              var menuMeta = {
+                'dashboard': { title: 'Dashboard', icon: 'fa-house-chimney', sub: 'Selamat datang, ', color: 'indigo' },
+                'permohonan': { title: 'Permohonan Cuti & Izin', icon: 'fa-envelope-open-text', sub: 'Riwayat, verifikasi dan rekapitulasi cuti.', color: 'emerald' },
+                'persetujuan': { title: 'Verifikasi & Persetujuan', icon: 'fa-clipboard-check', sub: 'Persetujuan permohonan bawahan.', color: 'amber' },
+                'rekapitulasi': { title: 'Rekapitulasi Global', icon: 'fa-chart-pie', sub: 'Monitoring kehadiran dan cuti pegawai.', color: 'cyan' },
+                'pkp': { title: 'Penilaian Kinerja Pegawai (PKP)', icon: 'fa-file-signature', sub: 'Perjanjian Kinerja & Capaian Kinerja Bulanan.', color: 'indigo' },
+                'jobdes': { title: 'Uraian Tugas (Jobdes)', icon: 'fa-list-check', sub: 'Standar uraian tugas dan fungsi dinas.', color: 'teal' },
+                'sk': { title: 'Kearsipan Surat Keputusan (SK)', icon: 'fa-file-shield', sub: 'Katalog dan arsip dokumen SK resmi kedinasan.', color: 'sky' },
+                'sop': { title: 'Standar Operasional Prosedur (SOP)', icon: 'fa-book-bookmark', sub: 'Katalog SOP kedinasan & acknowledgment pegawai.', color: 'purple' },
+                'kinerja': { title: 'E-Kinerja & SKP', icon: 'fa-award', sub: 'Sasaran Kinerja Pegawai & penilaian.', color: 'rose' },
+                'eoffice': { title: 'E-Office Kedinasan', icon: 'fa-briefcase', sub: 'Draf KGB otomatis & administrasi rapat 3-in-1.', color: 'amber' },
+                'pegawai': { title: 'Manajemen Data Pegawai', icon: 'fa-users-gear', sub: 'Kelola data identitas dan akun kepegawaian.', color: 'blue' }
+              };
+
+              var meta = menuMeta[lastMenu] || menuMeta['dashboard'];
+              var titleEl = document.getElementById('skel-page-title');
+              var iconEl = document.getElementById('skel-page-icon');
+              var subEl = document.getElementById('skel-page-subtitle');
+              var nameEl = document.getElementById('skel-user-name');
+              var dashBody = document.getElementById('skel-body-dashboard');
+              var genBody = document.getElementById('skel-body-generic');
+
+              if (titleEl) titleEl.textContent = meta.title;
+              if (iconEl) iconEl.className = 'fa-solid ' + meta.icon;
+
+              var rawU = localStorage.getItem('transkep_user_profile') || localStorage.getItem('transkep_user');
+              var uNama = '';
+              if (rawU) {
+                try { uNama = JSON.parse(rawU).nama || ''; } catch(e){}
+              }
+
+              if (lastMenu === 'dashboard') {
+                if (dashBody) dashBody.classList.remove('hidden');
+                if (genBody) genBody.classList.add('hidden');
+                if (nameEl && uNama) nameEl.textContent = uNama;
+              } else {
+                if (dashBody) dashBody.classList.add('hidden');
+                if (genBody) genBody.classList.remove('hidden');
+                if (subEl) subEl.textContent = meta.sub;
+              }
+            } catch (e) { }
+          })();
+        </script>
+        <div id="slot-permohonan"></div>
+        <div id="slot-pkp"></div>
+        <div id="slot-jobdes"></div>
+        <div id="slot-sk"></div>
+        <div id="slot-sop"></div>
+        <div id="slot-kinerja"></div>
+        <div id="slot-eoffice"></div>
+        <div id="slot-pegawai"></div>
+        <div id="slot-modals-izin"></div>
+        <div id="slot-pdf-viewer"></div>
+        <div id="slot-referensi"></div>
+        <div id="cetak-templates-host" class="hidden no-print" style="display:none;content-visibility:hidden;contain:strict;"></div>
+      </div>
+    </main>
+    <!-- SLOT MOBILE APP BAR & BOTTOM NAVIGATION -->
+    <div id="slot-mobile-nav"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 3. SLOT GLOBAL MODALS (VUE ENGINE)                        -->
+  <!-- ========================================================= -->
+  <div id="slot-global-modals"></div>
+  <div id="slot-aktivitas"></div>
+  <div id="slot-eoffice-apel"></div>
+  <div id="slot-magic-approval"></div>
+  <div id="slot-sk-magic"></div>
+
+  <!-- ========================================================= -->
+  <!-- 4. TRANSKEP BUNDLED FRONTEND LOADER (Tahap 239)           -->
+  <!-- ========================================================= -->
+  <script>const APP_BUILD_VER = window.APP_BUILD_VER || '3.9.127';</script>
+  <script defer src="dist/boot.min.js?v=3.9.127"></script>
+
+</body>
+
+</html>
